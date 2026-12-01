@@ -1,0 +1,4296 @@
+<!DOCTYPE html>
+<html lang="en" translate="no" class="notranslate html-light-theme">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="google" content="notranslate" />
+  <meta name="theme-color" content="#f3eee4" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+  <meta http-equiv="Pragma" content="no-cache" />
+  <meta
+    http-equiv="Content-Security-Policy"
+    content="default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; script-src 'self' 'unsafe-inline'; connect-src 'self'; form-action 'self';"
+  />
+  <meta name="portfolio-build" content="header-polish-1" />
+  <link rel="icon" href="./shisa-r-logo.png?v=35" type="image/png" />
+  <link rel="apple-touch-icon" href="./shisa-r-logo.png?v=35" />
+  <meta name="color-scheme" content="light" />
+  <meta name="supported-color-schemes" content="light" />
+  <meta name="description" content="Rie Kinjyou（金城利枝）· Rieno Works（リエノワークス）— Your words, in Japanese that reaches the world. Upwork Rising Talent. Translation, Japanese copy, AI transcript QA, and language evaluation. Based in Japan, remote." />
+  <title>Rie Kinjyou | Rieno Works</title>
+  <script>
+    (function () {
+      var root = document.documentElement;
+      var q = window.location.search || "";
+      var mobile = false;
+      try {
+        mobile = !!(window.matchMedia && window.matchMedia("(max-width: 768px)").matches);
+      } catch (_) {}
+      if (mobile) root.classList.add("html-mobile-coarse");
+
+      /* 初回表示は必ず EN。?lang= と新キー rie-portfolio-lang-v2 のみ尊重（旧 ja 記憶を破棄） */
+      var langParam = /(?:\?|&)lang=(en|ja)\b/i.exec(q);
+      var earlyLang = langParam ? langParam[1].toLowerCase() : null;
+      try {
+        if (!earlyLang) earlyLang = localStorage.getItem("rie-portfolio-lang-v2") || "en";
+      } catch (_) {
+        earlyLang = earlyLang || "en";
+      }
+      if (earlyLang !== "ja" && earlyLang !== "en") earlyLang = "en";
+      root.lang = earlyLang === "ja" ? "ja" : "en";
+      try {
+        localStorage.setItem("rie-portfolio-lang-v2", earlyLang);
+        localStorage.removeItem("rie-portfolio-lang");
+      } catch (_) {}
+
+      var forceLight = q.indexOf("lighttest=1") >= 0 || q.indexOf("theme=light") >= 0;
+      var forceDark = q.indexOf("darktest=1") >= 0 || q.indexOf("theme=dark") >= 0;
+      function setTheme(dark) {
+        root.classList.remove("html-theme-dark", "html-light-theme");
+        root.classList.add(dark ? "html-theme-dark" : "html-light-theme");
+      }
+      /* 通常画面は OS・ブラウザのダーク／ライト設定を見ない。明示クエリのときだけダーク。 */
+      setTheme(forceDark && !forceLight);
+
+      /* nointro/plain のみイントロ省略。スマホでもサークル再生する */
+      var skipIntro = q.indexOf("nointro=1") >= 0 || q.indexOf("plain=1") >= 0;
+      if (skipIntro) {
+        root.classList.add("html-skip-intro");
+        if ("scrollRestoration" in window.history) window.history.scrollRestoration = "manual";
+        if (!window.location.hash) window.scrollTo(0, 0);
+      }
+      /* ボタン onclick 用の仮関数（本体スクリプト読込後に上書き） */
+      window.setPortfolioLang = function (lang) {
+        try {
+          localStorage.setItem("rie-portfolio-lang-v2", lang === "ja" ? "ja" : "en"); try { localStorage.removeItem("rie-portfolio-lang"); } catch (_e) {}
+        } catch (_) {}
+        window.__pendingPortfolioLang = lang === "ja" ? "ja" : "en";
+      };
+    })();
+  </script>
+  <style>
+    html.html-skip-intro #page-intro {
+      display: none !important;
+      visibility: hidden !important;
+    }
+    /* nointro/plain: オーブもすぐ見せる */
+    html.html-skip-intro .ambient {
+      opacity: 1;
+      transition: none;
+    }
+    :root {
+      /* ダーク配色（OS がダークのとき）· ライトは html-light-theme / ?lighttest=1 強制 */
+      --bg-base: #1a1412;
+      --cream: #1a1412;
+      --accent: #f2a8a0;
+      --accent-deep: #f5c0b8;
+      --moss: #a8b89c;
+      --moss-pale: #3a4436;
+      --moss-deep: #c0d4b6;
+      --moss-wash: rgba(138, 158, 128, 0.28);
+      --moss-wash-soft: rgba(138, 158, 128, 0.16);
+      --pink: var(--accent);
+      --ink: #f5ebe7;
+      --ink-soft: #e8d6d0;
+      --ink-readable: #fffaf7;
+      --ink-muted: #d4c0b8;
+      --pink-deep: #f0b8b0;
+      --pink-pale: #2a2220;
+      --pink-hot: #e8a8a0;
+      --cream-deep: color-mix(in srgb, var(--cream) 72%, var(--accent));
+      --pink-pale: color-mix(in srgb, var(--cream) 58%, var(--accent));
+      --pink-hot: color-mix(in srgb, var(--accent-deep) 62%, var(--ink-readable));
+      --panel-shadow:
+        -6px 0 20px -6px rgba(0, 0, 0, 0.45),
+        0 12px 32px rgba(0, 0, 0, 0.35);
+      --white: #fff8f5;
+      --glass-surface-soft:
+        linear-gradient(
+          148deg,
+          rgba(48, 38, 36, 0.55) 0%,
+          rgba(62, 42, 40, 0.42) 46%,
+          rgba(52, 40, 38, 0.48) 100%
+        );
+      --glass-surface-mid:
+        linear-gradient(
+          148deg,
+          rgba(58, 46, 44, 0.72) 0%,
+          rgba(78, 52, 48, 0.58) 46%,
+          rgba(64, 48, 46, 0.65) 100%
+        );
+      --glass-blur-mid: blur(20px) saturate(1.28);
+      --glass-surface-strong:
+        linear-gradient(
+          148deg,
+          rgba(54, 42, 40, 0.82) 0%,
+          rgba(88, 58, 52, 0.62) 46%,
+          rgba(70, 52, 48, 0.72) 100%
+        );
+      --glass-surface: var(--glass-surface-soft);
+      --glass-bar-surface:
+        linear-gradient(
+          180deg,
+          rgba(36, 28, 26, 0.92) 0%,
+          rgba(48, 36, 34, 0.88) 100%
+        );
+      --glass-blur-soft: blur(11px);
+      --glass-blur-panel: blur(22px) saturate(1.42);
+      --glass-blur-strong: blur(14px);
+      --glass-blur: var(--glass-blur-soft);
+      --scroll-p: 0;
+      --max: 720px;
+      --radius: 999px;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+      --ease-bounce: cubic-bezier(0.34, 1.4, 0.64, 1);
+      --font-sans: "Hiragino Maru Gothic ProN", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Meiryo", "Segoe UI", sans-serif;
+      --font-display: "Hiragino Maru Gothic ProN", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Meiryo", "Segoe UI", sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    .visually-hidden {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+    html {
+      scroll-behavior: smooth;
+      overflow-anchor: none;
+      width: 100%;
+      min-height: 100%;
+      background-color: var(--bg-base);
+      color-scheme: light;
+      -webkit-text-size-adjust: 100%;
+      text-size-adjust: 100%;
+      /*
+        iOS: html/body に overflow-x:hidden があると縦スワイプが死ぬことがある。
+        横はみ出しは #site-scroll 側で抑え、縦はブラウザ標準スクロールのまま。
+      */
+      overflow-x: visible;
+      overflow-y: scroll;
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior-y: auto;
+      touch-action: pan-y pinch-zoom;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+    }
+    body {
+      margin: 0;
+      width: 100%;
+      max-width: 100%;
+      min-height: 100vh;
+      min-height: 100dvh;
+      overflow: visible;
+      position: static;
+      color-scheme: light;
+      font-family: var(--font-sans);
+      font-size: 1.05rem;
+      line-height: 1.75;
+      color: var(--ink);
+      background-color: var(--bg-base);
+      background-image:
+        linear-gradient(175deg, #1e1614 0%, #221a18 38%, #1c1513 72%, #181210 100%),
+        radial-gradient(ellipse 100% 65% at 50% -12%, rgba(200, 110, 100, 0.35), transparent 58%),
+        radial-gradient(ellipse 70% 50% at 100% 50%, rgba(175, 95, 88, 0.26), transparent 54%),
+        radial-gradient(ellipse 65% 45% at 0% 85%, rgba(190, 120, 110, 0.28), transparent 52%),
+        radial-gradient(ellipse 58% 48% at 6% 78%, var(--moss-wash), transparent 56%),
+        radial-gradient(ellipse 48% 38% at 96% 22%, var(--moss-wash-soft), transparent 54%);
+      background-attachment: scroll;
+      -webkit-font-smoothing: antialiased;
+      -webkit-tap-highlight-color: transparent;
+      touch-action: pan-y pinch-zoom;
+    }
+    /* 横はみ出しだけここで抑制。縦スクロールは html に任せる */
+    #site-scroll {
+      position: relative;
+      z-index: 1; /* 透明部分から ambient（z=0）が見え、市松地の上にサークルが載る */
+      width: 100%;
+      max-width: 100%;
+      min-height: 100%;
+      overflow-x: clip;
+      overflow-y: visible;
+      touch-action: pan-y pinch-zoom;
+      background: transparent;
+    }
+    /* イントロは固定オーバーレイのみ。overflow はロックしない */
+    html.intro-scroll-lock,
+    body.intro-active {
+      /* no overflow lock — 指スクロールを壊さない */
+    }
+    html.is-scroll-ready,
+    html.is-scroll-ready body {
+      overflow-x: visible !important;
+      overflow-y: scroll !important;
+      position: static !important;
+      height: auto !important;
+      touch-action: pan-y pinch-zoom !important;
+    }
+    /* スクロール用レイヤー（丸オーブ）は使わない */
+    .scroll-scenes,
+    .scroll-scene {
+      display: none !important;
+      visibility: hidden !important;
+      pointer-events: none !important;
+      opacity: 0 !important;
+    }
+    .scroll-scene {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      will-change: opacity;
+    }
+    /* 0〜3: 赤み → コーラル → ピーチ → オレンジ（明るさは揃えて色相だけ進む） */
+    .scroll-scene--0 {
+      background-color: #fff6f3;
+      background-image:
+        radial-gradient(circle at 84% 14%, rgba(218, 132, 125, 0.46) 0%, transparent 56%),
+        radial-gradient(circle at 14% 52%, rgba(255, 218, 212, 0.44) 0%, transparent 46%),
+        radial-gradient(ellipse 115% 75% at 50% -8%, rgba(255, 225, 220, 0.88), transparent 56%);
+    }
+    .scroll-scene--1 {
+      background-color: #fff7f1;
+      background-image:
+        radial-gradient(circle at 12% 30%, rgba(228, 148, 125, 0.44) 0%, transparent 54%),
+        radial-gradient(circle at 80% 58%, rgba(255, 205, 188, 0.42) 0%, transparent 44%),
+        radial-gradient(ellipse 72% 58% at 98% 42%, rgba(235, 158, 132, 0.24) 0%, transparent 52%);
+    }
+    .scroll-scene--2 {
+      background-color: #fff8f0;
+      background-image:
+        radial-gradient(circle at 46% 34%, rgba(238, 158, 118, 0.42) 0%, transparent 50%),
+        radial-gradient(circle at 8% 78%, rgba(255, 212, 178, 0.45) 0%, transparent 46%),
+        radial-gradient(circle at 90% 22%, rgba(245, 172, 125, 0.34) 0%, transparent 42%);
+    }
+    .scroll-scene--3 {
+      background-color: #fffaf2;
+      background-image:
+        radial-gradient(circle at 24% 68%, rgba(248, 168, 105, 0.44) 0%, transparent 48%),
+        radial-gradient(circle at 88% 36%, rgba(255, 215, 165, 0.42) 0%, transparent 44%),
+        radial-gradient(ellipse 95% 55% at 50% 102%, rgba(245, 175, 95, 0.22) 0%, transparent 58%);
+    }
+    html.intro-scroll-lock {
+      /* 互換用クラス。実際のロックはしない */
+      background-color: var(--bg-base);
+    }
+    html.intro-scroll-lock body {
+      background-color: var(--bg-base);
+    }
+    body.intro-active .site-chrome,
+    body.intro-active .top-bar,
+    body.intro-active .marquee-wrap,
+    body.intro-active main,
+    body.intro-active footer,
+    body.intro-active .ambient {
+      pointer-events: none;
+    }
+    /* イントロ中でも言語切替だけは触れる */
+    body.intro-active .lang-toggle {
+      pointer-events: auto;
+      position: relative;
+      z-index: 10000;
+    }
+    /* 本文は常に描画。イントロは上に重ねるだけ（JS 失敗時も内容が見える） */
+    .site-chrome,
+    .top-bar,
+    .marquee-wrap,
+    main,
+    footer {
+      opacity: 1;
+    }
+    body.is-ready .site-chrome,
+    body.is-ready .top-bar,
+    body.is-ready .marquee-wrap,
+    body.is-ready main,
+    body.is-ready footer {
+      transition: opacity 0.5s var(--ease);
+    }
+
+    /* ── 開いたときのイントロ ── */
+    .page-intro {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-color: #241c1a;
+      background-color: var(--pink-pale);
+      background-image:
+        radial-gradient(ellipse 95% 72% at 50% 38%, rgba(200, 110, 100, 0.45), transparent 64%),
+        radial-gradient(ellipse 55% 48% at 12% 78%, rgba(165, 88, 82, 0.32), transparent 54%),
+        radial-gradient(ellipse 50% 42% at 92% 18%, rgba(190, 115, 105, 0.38), transparent 50%),
+        radial-gradient(ellipse 42% 36% at 18% 88%, var(--moss-wash-soft), transparent 52%);
+      overflow: hidden;
+      min-height: 100vh;
+      min-height: 100dvh;
+    }
+    .page-intro.is-running {
+      --intro-run: 7.05s;
+      --intro-ease-soft: cubic-bezier(0.33, 1, 0.45, 1);
+      pointer-events: auto;
+    }
+    .page-intro--reduced.is-running {
+      --intro-run: 5s;
+    }
+    .page-intro.is-running {
+      /* 画面を覆い切ったら止まらず、背景へふわっと手渡し */
+      --exit-at: calc(var(--intro-run) * 0.58);
+      --exit-dur: calc(var(--intro-run) * 0.34);
+      opacity: 1;
+    }
+    .page-intro.is-running {
+      animation: intro-overlay-out var(--exit-dur) var(--intro-ease-soft) var(--exit-at) forwards;
+    }
+    @keyframes intro-overlay-out {
+      from { opacity: 1; }
+      to { opacity: 0; }
+    }
+    .page-intro.is-running.is-exiting {
+      pointer-events: none;
+    }
+    .page-intro__scrub {
+      position: absolute;
+      width: 0;
+      height: 0;
+      opacity: 0;
+      pointer-events: none;
+    }
+    .page-intro.is-running .page-intro__scrub {
+      animation: intro-clock var(--intro-run) linear forwards;
+    }
+    @keyframes intro-clock {
+      from { opacity: 0; }
+      to { opacity: 0; }
+    }
+
+    .page-intro__curtain {
+      display: none;
+    }
+    .page-intro__curtain--top { top: 0; border-bottom: 1px solid rgba(240, 168, 178, 0.35); }
+    .page-intro__curtain--bottom { bottom: 0; border-top: 1px solid rgba(240, 168, 178, 0.35); }
+
+    .page-intro__orb {
+      position: absolute;
+      width: min(55vw, 280px);
+      aspect-ratio: 1;
+      border-radius: 50%;
+      background: radial-gradient(circle at 40% 35%, #fff8f1 0%, var(--pink-hot) 55%, rgba(255, 184, 196, 0.3) 100%);
+      opacity: 0;
+      top: 50%;
+      left: 50%;
+      transform: translate3d(-50%, -50%, 0) scale(0.68);
+      z-index: 3;
+      pointer-events: none;
+      will-change: transform, opacity;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+    .page-intro__orb::after {
+      content: "";
+      position: absolute;
+      inset: -42%;
+      border-radius: 50%;
+      background: radial-gradient(
+        circle,
+        rgba(192, 98, 88, 0.42) 0%,
+        rgba(192, 98, 88, 0.18) 38%,
+        transparent 72%
+      );
+      opacity: 0;
+      transform: scale(0.9);
+      pointer-events: none;
+    }
+    .page-intro.is-running .page-intro__orb {
+      animation: intro-orb-master var(--intro-run) linear forwards;
+    }
+    .page-intro.is-running .page-intro__orb::after {
+      animation: intro-orb-glow-master var(--intro-run) linear forwards;
+    }
+    /* scale ~4.7 → 直径が画面を覆ってから切り替え（280px 基準） */
+    @keyframes intro-orb-master {
+      0% {
+        opacity: 0.55;
+        transform: translate3d(-50%, -50%, 0) scale(0.72);
+      }
+      12% {
+        opacity: 0.78;
+        transform: translate3d(-50%, -50%, 0) scale(0.9);
+      }
+      22% {
+        opacity: 0.82;
+        transform: translate3d(-50%, -50%, 0) scale(1.05);
+      }
+      28% {
+        opacity: 0.86;
+        transform: translate3d(-50%, -50%, 0) scale(1.2);
+      }
+      40% {
+        opacity: 0.84;
+        transform: translate3d(-50%, -50%, 0) scale(1.35);
+      }
+      52% {
+        opacity: 0.9;
+        transform: translate3d(-50%, -50%, 0) scale(2.1);
+      }
+      60% {
+        opacity: 0.94;
+        transform: translate3d(-50%, -50%, 0) scale(3.25);
+      }
+      66% {
+        opacity: 0.96;
+        transform: translate3d(-50%, -50%, 0) scale(4.35);
+      }
+      70% {
+        opacity: 0.98;
+        transform: translate3d(-50%, -50%, 0) scale(5.15);
+      }
+      74% {
+        opacity: 0.72;
+        transform: translate3d(-50%, -50%, 0) scale(5.35);
+      }
+      80% {
+        opacity: 0.38;
+        transform: translate3d(-50%, -50%, 0) scale(5.48);
+      }
+      86% {
+        opacity: 0.12;
+        transform: translate3d(-50%, -50%, 0) scale(5.55);
+      }
+      100% {
+        opacity: 0;
+        transform: translate3d(-50%, -50%, 0) scale(5.6);
+      }
+    }
+    @keyframes intro-orb-glow-master {
+      0% { opacity: 0.35; transform: scale(0.88); }
+      22% { opacity: 0.5; transform: scale(0.94); }
+      40% { opacity: 0.58; transform: scale(0.96); }
+      52% { opacity: 0.8; transform: scale(1.1); }
+      60% { opacity: 0.92; transform: scale(1.22); }
+      66% { opacity: 0.98; transform: scale(1.32); }
+      70% { opacity: 1; transform: scale(1.42); }
+      74% { opacity: 0.7; transform: scale(1.44); }
+      80% { opacity: 0.35; transform: scale(1.46); }
+      86% { opacity: 0.1; transform: scale(1.47); }
+      100% { opacity: 0; transform: scale(1.48); }
+    }
+    @keyframes intro-orb-master-mobile {
+      0%, 22% {
+        opacity: 0;
+        transform: translate3d(-50%, -50%, 0) scale(0.68);
+      }
+      34% {
+        opacity: 0.78;
+        transform: translate3d(-50%, -50%, 0) scale(0.92);
+      }
+      52% {
+        opacity: 0.9;
+        transform: translate3d(-50%, -50%, 0) scale(1.75);
+      }
+      62% {
+        opacity: 0.94;
+        transform: translate3d(-50%, -50%, 0) scale(2.65);
+      }
+      68% {
+        opacity: 0.96;
+        transform: translate3d(-50%, -50%, 0) scale(3.35);
+      }
+      72% {
+        opacity: 0.98;
+        transform: translate3d(-50%, -50%, 0) scale(3.85);
+      }
+      76% {
+        opacity: 0.7;
+        transform: translate3d(-50%, -50%, 0) scale(3.98);
+      }
+      82% {
+        opacity: 0.38;
+        transform: translate3d(-50%, -50%, 0) scale(4.05);
+      }
+      88% {
+        opacity: 0.12;
+        transform: translate3d(-50%, -50%, 0) scale(4.08);
+      }
+      100% {
+        opacity: 0;
+        transform: translate3d(-50%, -50%, 0) scale(4.1);
+      }
+    }
+    .page-intro.is-running .page-intro__curtain--top {
+      animation: intro-curtain-top-tl var(--exit-dur) var(--intro-ease-soft) var(--exit-at) forwards;
+    }
+    .page-intro.is-running .page-intro__curtain--bottom {
+      animation: intro-curtain-bottom-tl var(--exit-dur) var(--intro-ease-soft) var(--exit-at) forwards;
+    }
+    @keyframes intro-curtain-top-tl {
+      from { transform: translate3d(0, 0, 0); }
+      to { transform: translate3d(0, -100%, 0); }
+    }
+    @keyframes intro-curtain-bottom-tl {
+      from { transform: translate3d(0, 0, 0); }
+      to { transform: translate3d(0, 100%, 0); }
+    }
+
+    .page-intro__catch,
+    .page-intro__copy {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      padding: clamp(1.25rem, 5vw, 2rem);
+      max-width: 22rem;
+      margin: 0 auto;
+      transition: opacity 0.55s var(--ease), transform 0.55s var(--ease);
+    }
+    .page-intro__catch {
+      animation: intro-catch-in 0.75s var(--ease) both;
+    }
+    .page-intro__copy--solo {
+      position: relative;
+      z-index: 5;
+      max-width: min(92vw, 26rem);
+    }
+    .page-intro.is-running .page-intro__copy--solo {
+      animation:
+        intro-name-in 0.85s var(--ease) both,
+        intro-copy-exit-tl calc(var(--intro-run) * 0.18) var(--intro-ease-soft) calc(var(--intro-run) * 0.46) forwards;
+    }
+    @keyframes intro-copy-exit-tl {
+      from { opacity: 1; transform: translateY(0) scale(1); }
+      to { opacity: 0; transform: translateY(-10px) scale(0.98); }
+    }
+    @keyframes intro-name-in {
+      from { opacity: 0; transform: translateY(22px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .page-intro__verse {
+      margin: 1.35rem 0 0;
+      min-height: 1.85em;
+      font-family: var(--font-display);
+      font-size: clamp(1.28rem, 4.6vw, 1.85rem);
+      font-weight: 700;
+      line-height: 1.7;
+      letter-spacing: 0.16em;
+      color: var(--pink-deep);
+      text-shadow: 0 1px 0 rgba(255, 248, 244, 0.55);
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    .page-intro.is-running .page-intro__verse {
+      --verse-in: calc(var(--intro-run) * 0.2);
+      animation: intro-verse-tl 0.7s var(--ease) var(--verse-in) forwards;
+    }
+    @keyframes intro-verse-tl {
+      from { opacity: 0; transform: translateY(10px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .page-intro__catchline {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: clamp(1.35rem, 4.5vw, 1.85rem);
+      font-weight: 700;
+      line-height: 1.55;
+      color: var(--ink);
+    }
+    .page-intro__catch-sub {
+      margin: 1rem 0 0;
+      font-size: 0.78rem;
+      letter-spacing: 0.2em;
+      color: var(--pink-deep);
+    }
+    .page-intro__hello {
+      margin: 0 0 0.5rem;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      color: var(--pink-deep);
+    }
+    .page-intro__name {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: clamp(1.85rem, 6vw, 2.65rem);
+      font-weight: 700;
+      color: var(--ink);
+      letter-spacing: 0.04em;
+    }
+    .page-intro__tag {
+      margin: 0.85rem 0 0;
+      font-size: 0.82rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+    }
+
+    .skip {
+      position: absolute;
+      left: -9999px;
+      top: 0;
+      padding: 0.5rem 1rem;
+      background: var(--pink-deep);
+      color: var(--white);
+      z-index: 100;
+    }
+    .skip:focus { left: 1rem; top: 1rem; }
+
+    /* 市松地（鬼滅味）本体：常時表示（オーブだけイントロ後にフェード） */
+    .textile-ground {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+      opacity: 1;
+      background-color: #efe6d2;
+      background-image:
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96'%3E%3Crect width='48' height='48' fill='%23142820' fill-opacity='0.58'/%3E%3Crect x='48' y='48' width='48' height='48' fill='%23142820' fill-opacity='0.58'/%3E%3C/svg%3E"),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96'%3E%3Crect width='48' height='48' fill='%233d6b4e' fill-opacity='0.18'/%3E%3Crect x='48' y='48' width='48' height='48' fill='%233d6b4e' fill-opacity='0.18'/%3E%3C/svg%3E"),
+        linear-gradient(
+          108deg,
+          transparent 0%,
+          rgba(255, 252, 246, 0.34) 18%,
+          rgba(232, 244, 228, 0.16) 34%,
+          transparent 50%,
+          rgba(255, 214, 186, 0.28) 72%,
+          rgba(214, 108, 86, 0.14) 100%
+        ),
+        radial-gradient(ellipse 58% 44% at 96% -6%, rgba(214, 92, 78, 0.32), transparent 58%),
+        radial-gradient(ellipse 50% 38% at 2% 104%, rgba(72, 118, 88, 0.22), transparent 60%),
+        radial-gradient(ellipse 46% 34% at 82% 94%, rgba(198, 118, 72, 0.16), transparent 62%),
+        radial-gradient(ellipse 60% 44% at 0% 8%, rgba(56, 108, 150, 0.14), transparent 58%);
+      background-size:
+        96px 96px,
+        96px 96px,
+        100% 100%,
+        100% 100%,
+        100% 100%,
+        100% 100%,
+        100% 100%;
+      background-position:
+        0 0,
+        48px 48px,
+        0 0,
+        0 0,
+        0 0,
+        0 0,
+        0 0;
+    }
+    /* 市松地の直上・コンテンツの下：#site-scroll の外に置き overflow に閉じ込めない */
+    .ambient {
+      position: fixed;
+      inset: 0;
+      z-index: 0; /* same layer as .textile-ground; later in DOM so orbs sit on the checks */
+      pointer-events: none;
+      overflow: hidden;
+      opacity: 0;
+    }
+    body.intro-active .ambient {
+      opacity: 0;
+    }
+    body.is-ready .ambient {
+      opacity: 1;
+      transition: opacity 1.65s cubic-bezier(0.33, 1, 0.45, 1) 0.12s;
+    }
+    .ambient__orb {
+      position: absolute;
+      border-radius: 50%;
+      aspect-ratio: 1;
+      background: radial-gradient(
+        circle at 40% 36%,
+        rgba(214, 232, 246, 1) 0%,
+        rgba(150, 190, 222, 0.78) 24%,
+        rgba(112, 160, 202, 0.48) 42%,
+        rgba(86, 132, 178, 0.22) 58%,
+        transparent 72%
+      );
+      box-shadow:
+        0 0 72px rgba(120, 162, 198, 0.34),
+        inset 0 0 40px rgba(236, 246, 252, 0.32);
+    }
+    .ambient__orb--1 {
+      width: min(56vw, 560px);
+      top: -16%;
+      right: -18%;
+      opacity: 1;
+      animation: ambient-float-a 20s ease-in-out infinite alternate;
+    }
+    .ambient__orb--2 {
+      width: min(38vw, 340px);
+      top: 14%;
+      left: -12%;
+      opacity: 0.96;
+      animation: ambient-float-b 17s ease-in-out infinite alternate-reverse;
+    }
+    .ambient__orb--3 {
+      width: min(34vw, 300px);
+      top: 40%;
+      right: -6%;
+      opacity: 0.94;
+      animation: ambient-float-c 14s ease-in-out infinite alternate;
+    }
+    .ambient__orb--4 {
+      width: min(48vw, 460px);
+      bottom: -10%;
+      left: -16%;
+      opacity: 0.98;
+      animation: ambient-float-b 22s ease-in-out infinite alternate;
+    }
+    .ambient__orb--5 {
+      width: min(36vw, 340px);
+      top: 62%;
+      left: 28%;
+      opacity: 0.9;
+      animation: ambient-float-a 19s ease-in-out infinite alternate-reverse;
+    }
+    @keyframes ambient-float-a {
+      from { transform: translate3d(0, 0, 0) scale(1); }
+      to { transform: translate3d(-18px, 14px, 0) scale(1.04); }
+    }
+    @keyframes ambient-float-b {
+      from { transform: translate3d(0, 0, 0) scale(1); }
+      to { transform: translate3d(14px, -12px, 0) scale(1.03); }
+    }
+    @keyframes ambient-float-c {
+      from { transform: translate3d(0, 0, 0); }
+      to { transform: translate3d(0, -16px, 0); }
+    }
+
+    .hero__inner,
+    .about-card {
+      position: relative;
+      z-index: 3;
+    }
+    .prose-panel {
+      border-left: 5px solid var(--accent-deep);
+      box-shadow: var(--panel-shadow);
+    }
+    .hero__inner {
+      background: var(--glass-surface-strong);
+      backdrop-filter: var(--glass-blur-panel);
+      -webkit-backdrop-filter: var(--glass-blur-panel);
+      border-radius: 1.85rem;
+      padding: clamp(1.35rem, 4vw, 2.35rem);
+      border: 1px solid rgba(223, 168, 163, 0.36);
+      border-left-width: 5px;
+      border-left-color: var(--accent-deep);
+      box-shadow: var(--panel-shadow);
+    }
+    body.intro-active .hero__inner,
+    body.is-ready:not(.hero-frame-in) .hero__inner {
+      opacity: 0;
+      transform: translateY(28px);
+    }
+    body.is-ready.hero-frame-in .hero__inner {
+      opacity: 1;
+      transform: translateY(0);
+      transition:
+        opacity 1.08s var(--ease),
+        transform 1.12s cubic-bezier(0.33, 1, 0.45, 1);
+    }
+
+    .case {
+      position: relative;
+    }
+    .case::before {
+      content: none;
+    }
+    /* ── Marquee band ── */
+    .site-chrome {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      width: 100%;
+      z-index: 50;
+      -webkit-transform: translateZ(0);
+      transform: translateZ(0);
+    }
+    .site-chrome-spacer {
+      display: block;
+      width: 100%;
+      height: var(--site-chrome-h, 7.5rem);
+      pointer-events: none;
+      visibility: hidden;
+    }
+    .marquee-wrap {
+      min-height: 3.15rem;
+      overflow-anchor: none;
+      border-block: 1px solid rgba(210, 140, 120, 0.35);
+      background-color: #e8b4aa;
+      -webkit-animation: marquee-bg-red-orange 10s ease-in-out infinite;
+      animation: marquee-bg-red-orange 10s ease-in-out infinite;
+      padding: clamp(0.88rem, 2.5vw, 1.05rem) 0;
+      overflow: hidden;
+      position: relative;
+      z-index: 1;
+      isolation: isolate;
+    }
+    .marquee-wrap::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background: linear-gradient(
+        90deg,
+        rgba(255, 255, 255, 0.22) 0%,
+        rgba(255, 220, 180, 0.18) 45%,
+        rgba(255, 255, 255, 0.16) 100%
+      );
+      background-size: 200% 100%;
+      animation: marquee-color-shift 16s linear infinite;
+      opacity: 0.55;
+    }
+    @keyframes marquee-color-shift {
+      from { background-position: 0% 50%; }
+      to { background-position: 100% 50%; }
+    }
+    /* 淡い赤 → 淡いオレンジ */
+    @keyframes marquee-bg-red-orange {
+      0%, 100% { background-color: #e5aea4; }
+      50% { background-color: #efd0a0; }
+    }
+    @keyframes marquee-bg-red-orange-light {
+      0%, 100% { background-color: #f0c4bc; }
+      50% { background-color: #f5dcb0; }
+    }
+    .marquee {
+      display: flex;
+      width: max-content;
+      position: relative;
+      z-index: 1;
+      will-change: transform;
+      -webkit-backface-visibility: hidden;
+      backface-visibility: hidden;
+      /* JS が transform を毎フレーム更新。CSS アニメに依存しない */
+      -webkit-transform: translate3d(0, 0, 0);
+      transform: translate3d(0, 0, 0);
+    }
+    .marquee__track {
+      display: flex;
+      gap: 2.5rem;
+      padding-right: 2.5rem;
+      font-size: clamp(0.95rem, 2.35vw, 1.12rem);
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: none;
+      /* 淡い帯上でも読める濃色（テーマの明るい文字は使わない） */
+      color: #3a2a28;
+      white-space: nowrap;
+    }
+    .marquee__track span::after {
+      content: "—";
+      margin-left: 2.5rem;
+      opacity: 0.65;
+      color: #6a4842;
+      font-weight: 500;
+    }
+
+    .top-bar {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: clamp(0.75rem, 2vw, 1.5rem);
+      width: 100%;
+      max-width: min(68rem, 100%);
+      margin-inline: auto;
+      box-sizing: border-box;
+      /* 左右を端に寄せすぎず、中央寄りにまとめる */
+      padding: 0.85rem clamp(1.75rem, 9vw, 4.5rem);
+      background: var(--glass-bar-surface);
+      backdrop-filter: var(--glass-blur-panel);
+      -webkit-backdrop-filter: var(--glass-blur-panel);
+      border-bottom: 1px solid rgba(240, 168, 178, 0.28);
+    }
+    .top-bar__mark {
+      display: inline-flex;
+      align-items: center;
+      justify-content: flex-start;
+      gap: 0.62rem;
+      font-family: var(--font-display);
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--ink);
+      text-decoration: none;
+      text-transform: none;
+      letter-spacing: normal;
+      transition: color 0.25s;
+      min-width: 0;
+      min-height: 0;
+      max-width: min(58vw, 22rem);
+      padding: 0;
+    }
+    .top-bar__mark-icon {
+      width: 8rem;
+      height: 8rem;
+      padding: 0;
+      border-radius: 0;
+      object-fit: contain;
+      flex-shrink: 0;
+      display: block;
+      background: transparent !important;
+      box-shadow: none;
+      mix-blend-mode: normal;
+    }
+    .hero__brand-row {
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      justify-content: flex-start;
+      gap: 0.75rem;
+      margin: 0 0 0.65rem;
+    }
+    .hero__brand-icon {
+      width: 5rem;
+      height: 5rem;
+      padding: 0;
+      border-radius: 0;
+      object-fit: contain;
+      object-position: center;
+      flex-shrink: 0;
+      background: transparent !important;
+      box-shadow: none;
+      display: block;
+      /* アイコンと屋号を同一行で垂直中央揃え */
+      translate: none;
+      align-self: center;
+    }
+    .hero__brand-row .section-label {
+      margin: 0;
+      padding: 0;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      align-self: center;
+    }
+    /* 屋号は詰めめに（英字の字間を広げすぎない） */
+    .hero__brand-row .section-label,
+    html[lang="en"] .hero .section-label {
+      letter-spacing: 0.02em;
+      text-transform: none;
+    }
+    html[lang="ja"] .hero__brand-row .section-label {
+      letter-spacing: 0.12em;
+    }
+    .top-bar__mark-name {
+      display: inline-block;
+      font-family: var(--font-display);
+      font-size: clamp(1.12rem, 2vw, 1.38rem);
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      text-transform: none;
+      line-height: 1.15;
+      color: inherit;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      min-width: 0;
+    }
+    html[lang="ja"] .top-bar__mark-name {
+      letter-spacing: 0.1em;
+    }
+    .top-bar__mark-icon[hidden] { display: none; }
+    .top-bar__mark:hover { color: var(--pink-deep); }
+    .top-bar nav {
+      display: flex;
+      align-items: center;
+      flex-wrap: nowrap;
+      gap: clamp(0.45rem, 1.6vw, 1.15rem);
+    }
+    html[lang="ja"] .top-bar nav a:not([href="#contact"]) {
+      letter-spacing: 0.14em;
+      text-transform: none;
+      font-size: 0.82rem;
+    }
+    .top-bar nav a {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 2.35rem;
+      box-sizing: border-box;
+      font-size: 0.82rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ink);
+      font-weight: 600;
+      text-decoration: none;
+      line-height: 1.2;
+      padding: 0.35rem 0;
+      white-space: nowrap;
+    }
+    .top-bar nav a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0.2rem;
+      width: 100%;
+      height: 1.5px;
+      background: var(--pink-deep);
+      transform: scaleX(0);
+      transform-origin: right;
+      transition: transform 0.35s var(--ease);
+    }
+    .top-bar nav a:hover { color: var(--pink-deep); }
+    .top-bar nav a:hover::after {
+      transform: scaleX(1);
+      transform-origin: left;
+    }
+    .top-bar__mark::after { display: none; }
+    .top-bar__contact,
+    .top-bar a.top-bar__contact {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      text-decoration: none;
+      white-space: nowrap;
+      color: #fff8f1;
+      padding: 0.4rem 1.05rem;
+      min-height: 2.35rem;
+      box-sizing: border-box;
+      border-radius: var(--radius);
+      background: linear-gradient(
+        165deg,
+        color-mix(in srgb, var(--accent-deep) 88%, #5a3834),
+        color-mix(in srgb, var(--accent-deep) 96%, #3d2c2a)
+      );
+      border: 1.5px solid color-mix(in srgb, var(--accent-deep) 70%, #3d2c2a);
+      box-shadow: 0 4px 16px rgba(61, 44, 42, 0.16);
+      line-height: 1.2;
+      vertical-align: middle;
+    }
+    .top-bar__contact::after {
+      display: none;
+    }
+    .top-bar__contact:hover {
+      background: linear-gradient(
+        165deg,
+        color-mix(in srgb, var(--accent-deep) 78%, #3d2c2a),
+        color-mix(in srgb, var(--ink) 65%, var(--accent-deep))
+      );
+      color: #fffaf6;
+    }
+
+    .top-bar__right {
+      display: flex;
+      align-items: center;
+      flex-wrap: nowrap;
+      flex-shrink: 0;
+      gap: clamp(0.45rem, 1.5vw, 1rem);
+    }
+    /* PC: CONTACT は右端（ナビの後）。スマホは左詰め優先で DOM 順を使う */
+    @media (min-width: 769px) {
+      .top-bar__right .lang-toggle { order: 0; }
+      .top-bar__right nav { order: 1; }
+      .top-bar__right .top-bar__contact { order: 2; }
+    }
+    .lang-toggle {
+      display: flex;
+      border: 1px solid rgba(200, 140, 132, 0.45);
+      border-radius: var(--radius);
+      overflow: hidden;
+      background: rgba(40, 32, 30, 0.88);
+    }
+    .lang-toggle button {
+      font-family: inherit;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 0.4rem 0.65rem;
+      border: none;
+      background: transparent;
+      color: var(--ink);
+      cursor: pointer;
+      transition: background 0.25s, color 0.25s;
+    }
+    .lang-toggle button.is-active {
+      background: #2b211f;
+      color: #fffaf7;
+    }
+    .lang-toggle button:not(.is-active):hover {
+      background: rgba(255, 248, 245, 0.14);
+    }
+
+    main { position: relative; z-index: 2; }
+
+    .section {
+      padding: clamp(3.5rem, 10vw, 6rem) clamp(1.25rem, 5vw, 2.5rem);
+      max-width: calc(var(--max) + 5rem);
+      margin: 0 auto;
+    }
+
+    .section-head {
+      display: grid;
+      grid-template-columns: 3.25rem 1fr;
+      align-items: center;
+      column-gap: 0.85rem;
+      margin-bottom: 1.5rem;
+      padding: 0.55rem 0.9rem 0.55rem 0.55rem;
+      border-radius: 0.95rem;
+      background: color-mix(in srgb, #fff8f0 78%, transparent);
+      border: 1px solid rgba(223, 168, 163, 0.32);
+      box-shadow: 0 10px 28px rgba(61, 44, 42, 0.06);
+    }
+    .section-column {
+      width: 100%;
+      max-width: var(--max);
+      margin: 0 auto;
+    }
+    .section-num {
+      font-size: clamp(1.15rem, 3.2vw, 1.4rem);
+      font-weight: 800;
+      color: var(--accent-deep);
+      letter-spacing: 0.04em;
+      text-align: right;
+      line-height: 1.1;
+      opacity: 1;
+    }
+    .section-label {
+      display: block;
+      font-family: var(--font-display);
+      font-size: clamp(1.28rem, 3.6vw, 1.7rem);
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: lowercase;
+      color: var(--ink);
+      margin: 0;
+    }
+    .hero .section-label {
+      text-transform: none;
+      letter-spacing: 0.06em;
+    }
+    html[lang="ja"] .hero .section-label {
+      letter-spacing: 0.14em;
+    }
+
+    /* 名前タップ時：ヒーロー上端（バッジ含む）が固定ヘッダー下に収まる */
+    #hero,
+    .section.hero,
+    #hero-title {
+      scroll-margin-top: calc(var(--site-chrome-h, 5.5rem) + 0.65rem);
+    }
+    .hero {
+      min-height: min(62vh, 560px);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      position: relative;
+    }
+    .hero__inner { max-width: var(--max); }
+    /* PC: 上段（ヘッダー＋ヒーロー）をコンパクトに */
+    @media (min-width: 769px) {
+      .top-bar {
+        padding-top: 0.55rem;
+        padding-bottom: 0.55rem;
+      }
+      .top-bar__mark-icon {
+        width: 5.5rem;
+        height: 5.5rem;
+      }
+      .marquee-wrap {
+        padding-top: 0.55rem;
+        padding-bottom: 0.55rem;
+      }
+      .section.hero {
+        min-height: 0;
+        padding-block: 1rem 1.35rem;
+        justify-content: flex-start;
+      }
+      .hero .badge-row {
+        margin-bottom: 0.7rem;
+        gap: 0.4rem;
+      }
+      .hero .badge {
+        padding: 0.28rem 0.72rem;
+        font-size: 0.66rem;
+      }
+      .hero__brand-row {
+        margin-bottom: 0.35rem;
+        gap: 0.55rem;
+      }
+      .hero__brand-icon {
+        width: 3.6rem;
+        height: 3.6rem;
+      }
+      .hero__inner {
+        padding: 1.05rem 1.35rem 1.15rem;
+        border-radius: 1.35rem;
+      }
+      .hero h1 {
+        font-size: clamp(2.1rem, 4.2vw, 2.85rem);
+        margin-bottom: 0.2rem;
+      }
+      .hero__role {
+        margin-bottom: 0.55rem;
+        font-size: 0.98rem;
+      }
+      .hero__tagline {
+        font-size: 1.08rem;
+        line-height: 1.55;
+        margin-bottom: 0.7rem;
+      }
+      .hero__note {
+        font-size: 0.88rem;
+        line-height: 1.6;
+        margin-bottom: 1.15rem;
+      }
+      .hero .btn--primary {
+        padding: 0.78rem 1.45rem;
+        font-size: 0.8rem;
+      }
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1.5rem;
+    }
+    .badge {
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 0.38rem 0.9rem;
+      border-radius: var(--radius);
+      background: var(--glass-surface-strong);
+      backdrop-filter: var(--glass-blur-panel);
+      -webkit-backdrop-filter: var(--glass-blur-panel);
+      color: var(--ink);
+      border: 1px solid rgba(240, 168, 178, 0.42);
+      transition: transform 0.35s var(--ease-bounce), box-shadow 0.35s;
+    }
+    .hero .badge {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      padding: 0.38rem 0.9rem;
+      color: #ffe8e0;
+      border: 1.5px solid rgba(220, 150, 142, 0.55);
+      background:
+        linear-gradient(
+          148deg,
+          rgba(72, 52, 48, 0.92) 0%,
+          rgba(98, 58, 52, 0.78) 48%,
+          rgba(82, 56, 50, 0.88) 100%
+        );
+      box-shadow:
+        0 6px 16px rgba(0, 0, 0, 0.35),
+        inset 0 1px 0 rgba(255, 220, 210, 0.12);
+    }
+    .badge:hover {
+      transform: translateY(-3px) rotate(-1deg);
+      box-shadow: 0 8px 20px rgba(217, 125, 138, 0.2);
+    }
+    .hero .badge:hover {
+      transform: translateY(-3px) rotate(-1deg);
+      border-color: rgba(168, 88, 82, 0.78);
+      box-shadow:
+        0 10px 22px rgba(184, 104, 96, 0.26),
+        inset 0 1px 0 rgba(255, 252, 250, 0.85);
+    }
+
+    .hero h1 {
+      font-family: var(--font-display);
+      font-size: clamp(2.75rem, 9vw, 4.1rem);
+      font-weight: 600;
+      line-height: 1.08;
+      color: var(--ink);
+      margin: 0 0 0.35rem;
+    }
+    .hero__role {
+      font-size: clamp(0.95rem, 2.4vw, 1.12rem);
+      font-weight: 600;
+      color: var(--ink);
+      margin: 0 0 1.25rem;
+      letter-spacing: 0.04em;
+    }
+    .hero__tagline {
+      font-size: clamp(1.15rem, 2.9vw, 1.42rem);
+      font-weight: 400;
+      color: var(--ink);
+      max-width: 36ch;
+      margin: 0 0 1.35rem;
+      white-space: pre-line;
+      line-height: 1.75;
+    }
+    .hero__note {
+      font-size: 0.94rem;
+      margin: 0 0 2.25rem;
+      max-width: 44ch;
+      color: var(--ink);
+      white-space: pre-line;
+      line-height: 1.85;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem 1.9rem;
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      text-decoration: none;
+      border: none;
+      border-radius: var(--radius);
+      cursor: pointer;
+      transition: transform 0.3s var(--ease-bounce), box-shadow 0.3s, background 0.25s;
+    }
+    .btn,
+    .top-bar a,
+    .lang-toggle button {
+      touch-action: manipulation;
+    }
+    .btn--primary {
+      background: linear-gradient(148deg, #fff8f5 0%, #ffe8e0 100%);
+      color: #2b211f;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+    }
+    .btn--primary:hover {
+      transform: translateY(-3px) scale(1.02);
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
+    }
+    .btn--outline {
+      background: rgba(48, 38, 36, 0.65);
+      color: var(--ink-readable);
+      border: 1.5px solid rgba(200, 140, 132, 0.55);
+    }
+    .btn--outline:hover {
+      background: var(--pink-pale);
+      transform: translateY(-2px);
+    }
+
+    .about-card {
+      position: relative;
+      overflow-anchor: none;
+    }
+    #about .about-card {
+      border-radius: 1.35rem;
+      padding: clamp(1.55rem, 4vw, 2.1rem);
+      background: var(--glass-surface-strong);
+      backdrop-filter: var(--glass-blur-panel);
+      -webkit-backdrop-filter: var(--glass-blur-panel);
+      border: 1px solid rgba(223, 168, 163, 0.36);
+      border-left: 5px solid var(--accent-deep);
+      box-shadow: var(--panel-shadow);
+    }
+    @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+      .hero__inner,
+      #about .about-card,
+      .case,
+      .badge,
+      .top-bar {
+        background: rgba(42, 34, 32, 0.92);
+      }
+      .inquiry-card,
+      .contact__intro-panel h2,
+      .contact__intro-panel .contact__lead,
+      .finally-wrap {
+        background: rgba(52, 40, 38, 0.94);
+      }
+    }
+    #about .about-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 36px 72px rgba(217, 125, 138, 0.12);
+      transition:
+        transform 0.35s var(--ease-bounce),
+        box-shadow 0.35s var(--ease);
+    }
+    #about .section-head.reveal {
+      transform: translateY(34px);
+      transition:
+        opacity 0.95s var(--ease),
+        transform 1.05s var(--ease-bounce);
+    }
+    .about-card h2 {
+      font-family: var(--font-display);
+      font-size: 1.75rem;
+      color: var(--ink);
+      margin: 0 0 1.15rem;
+    }
+    .about-prose {
+      margin: 0;
+      line-height: 1.85;
+      text-align: left;
+      color: var(--ink);
+    }
+    .about-prose p {
+      margin: 0 0 1.05rem;
+    }
+    .about-prose p:last-child {
+      margin-bottom: 0;
+    }
+    .about-prose strong {
+      color: var(--ink);
+    }
+
+    .cred-grid {
+      display: grid;
+      gap: 0.65rem;
+      margin-top: 1.75rem;
+      padding: 0;
+      font-size: 0.92rem;
+    }
+    .cred-grid dt {
+      font-weight: 600;
+      color: var(--ink);
+      font-size: 0.76rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+    .cred-grid dd {
+      margin: 0.15rem 0 0.5rem;
+      color: var(--ink);
+    }
+    .cred-grid dd.cert-skills {
+      font-size: clamp(0.94rem, 2.5vw, 1.02rem);
+      font-weight: 500;
+      line-height: 1.72;
+      margin-top: 0.35rem;
+      padding: 0.75rem 1rem;
+      border-radius: 0.75rem;
+      border-left: 4px solid var(--accent-deep);
+      background: var(--glass-surface-strong);
+      backdrop-filter: var(--glass-blur-panel);
+      -webkit-backdrop-filter: var(--glass-blur-panel);
+      border: 1px solid rgba(223, 168, 163, 0.38);
+      border-left-width: 4px;
+      box-shadow: var(--panel-shadow);
+    }
+    .about-skills-label {
+      margin: 1.65rem 0 0.55rem;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--moss-deep);
+    }
+
+    .pill-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.62rem;
+      margin: 0.35rem 0 0;
+      padding: 0;
+      list-style: none;
+    }
+    .pill-list li {
+      font-size: clamp(0.86rem, 2.5vw, 0.96rem);
+      font-weight: 600;
+      padding: 0.48rem 1.05rem;
+      border-radius: var(--radius);
+      background:
+        linear-gradient(
+          148deg,
+          rgba(255, 244, 238, 0.72) 0%,
+          rgba(227, 235, 224, 0.62) 52%,
+          rgba(255, 236, 228, 0.68) 100%
+        );
+      backdrop-filter: var(--glass-blur-panel);
+      -webkit-backdrop-filter: var(--glass-blur-panel);
+      border: 1.5px solid rgba(196, 120, 112, 0.42);
+      box-shadow: 0 8px 22px rgba(61, 44, 42, 0.07);
+      color: var(--ink);
+      transition: background 0.25s, transform 0.3s var(--ease-bounce);
+    }
+    .pill-list li:hover {
+      background:
+        linear-gradient(
+          148deg,
+          rgba(255, 238, 232, 0.88) 0%,
+          rgba(216, 228, 210, 0.82) 48%,
+          rgba(255, 228, 218, 0.86) 100%
+        );
+      transform: scale(1.04);
+    }
+
+    .cases {
+      background:
+        linear-gradient(
+          180deg,
+          transparent 0%,
+          rgba(226, 235, 220, 0.32) 10%,
+          rgba(245, 218, 212, 0.1) 28%,
+          rgba(228, 238, 222, 0.28) 62%,
+          rgba(245, 218, 212, 0.08) 88%,
+          transparent 100%
+        );
+    }
+    #work .section-num {
+      color: var(--moss-deep);
+    }
+
+    .case {
+      background: var(--glass-surface-strong);
+      backdrop-filter: var(--glass-blur-panel);
+      -webkit-backdrop-filter: var(--glass-blur-panel);
+      border-radius: 1.35rem;
+      padding: clamp(1.55rem, 4vw, 2.1rem);
+      margin-bottom: 1.25rem;
+      border: 1px solid rgba(223, 168, 163, 0.38);
+      border-left: 5px solid var(--accent-deep);
+      box-shadow: var(--panel-shadow);
+      transition: transform 0.45s var(--ease), border-color 0.35s;
+    }
+    .case.is-visible:hover {
+      transform: translateY(-3px);
+      border-left-color: var(--pink-deep);
+    }
+    .case:last-of-type { margin-bottom: 0; }
+    .case h3 {
+      font-family: var(--font-display);
+      font-size: 1.28rem;
+      color: var(--ink);
+      margin: 0 0 0.8rem;
+    }
+    .case-meta {
+      font-size: 0.78rem;
+      color: var(--moss-deep);
+      font-weight: 600;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      margin: 0 0 0.7rem;
+    }
+    .case dl { margin: 0; }
+    .case dt {
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--pink-deep);
+      margin-top: 0.7rem;
+    }
+    .case dt:first-of-type { margin-top: 0; }
+    .case dd {
+      margin: 0.28rem 0 0;
+      color: var(--ink);
+      white-space: pre-line;
+      line-height: 1.8;
+    }
+
+    #about,
+    #work,
+    #faq,
+    #contact,
+    .faq {
+      scroll-margin-top: calc(var(--site-chrome-h, 5.5rem) + 0.65rem);
+    }
+    .faq .section-column {
+      max-width: var(--max);
+      margin: 0 auto;
+    }
+    #faq .section-label {
+      text-transform: uppercase;
+      letter-spacing: 0.28em;
+    }
+    .faq-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.45rem, 3.2vw, 1.85rem);
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      text-transform: none;
+      color: var(--ink);
+      margin: 0 0 1.25rem;
+    }
+    .faq-list {
+      display: grid;
+      gap: 0.7rem;
+      margin: 0.35rem 0 0;
+      padding: 0;
+      list-style: none;
+    }
+    .faq-item {
+      margin: 0;
+      border-radius: 1rem;
+      border: 1px solid rgba(223, 168, 163, 0.36);
+      border-left: 4px solid var(--accent-deep);
+      background: var(--glass-surface-strong);
+      backdrop-filter: var(--glass-blur-panel);
+      -webkit-backdrop-filter: var(--glass-blur-panel);
+      box-shadow: var(--panel-shadow);
+      overflow: hidden;
+    }
+    .faq-item summary {
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 1rem 1.15rem;
+      font-weight: 600;
+      font-size: clamp(0.98rem, 2.2vw, 1.08rem);
+      line-height: 1.45;
+      color: var(--ink);
+    }
+    .faq-item summary::-webkit-details-marker { display: none; }
+    .faq-item summary::after {
+      content: "+";
+      flex-shrink: 0;
+      font-weight: 500;
+      font-size: 1.25rem;
+      line-height: 1;
+      color: var(--accent-deep);
+      transition: transform 0.25s var(--ease);
+    }
+    .faq-item[open] summary::after {
+      content: "–";
+    }
+    .faq-item .faq-a {
+      margin: 0;
+      padding: 0 1.15rem 1.15rem;
+      color: var(--ink);
+      line-height: 1.8;
+      font-size: 0.98rem;
+    }
+
+    .contact {
+      text-align: left;
+      padding-bottom: clamp(0.2rem, 0.8vw, 0.45rem);
+      scroll-margin-top: 5rem;
+    }
+    .contact .section-column {
+      max-width: var(--max);
+      margin: 0 auto;
+    }
+    .contact .section-head {
+      justify-content: unset;
+      flex-direction: unset;
+      align-items: baseline;
+      margin-bottom: 1.5rem;
+    }
+    .contact .finally-wrap {
+      max-width: none;
+      width: 100%;
+      margin: clamp(0.55rem, 1.8vw, 0.85rem) 0 clamp(0.25rem, 0.9vw, 0.45rem);
+      padding: 0.35rem clamp(0.85rem, 3vw, 1.25rem) 0.55rem;
+      opacity: 1;
+      transform: none;
+      visibility: visible;
+    }
+    #contact .section-label {
+      font-size: clamp(1.45rem, 4.2vw, 2rem);
+      color: var(--accent-deep);
+      font-weight: 600;
+    }
+    .contact__intro-panel { text-align: left; }
+    .contact h2 {
+      font-family: var(--font-display);
+      font-size: clamp(1.75rem, 5vw, 2.3rem);
+      color: var(--ink);
+      margin: 0 0 0.6rem;
+    }
+    .contact__lead {
+      max-width: 40ch;
+      margin: 0 auto 1.85rem;
+      color: var(--ink);
+      white-space: pre-line;
+      line-height: 1.8;
+    }
+    .contact__actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.9rem;
+      justify-content: center;
+    }
+    .contact__form-wrap {
+      max-width: none;
+      width: 100%;
+      margin: 0 0 0 0;
+      margin-bottom: 0;
+      text-align: left;
+    }
+    .contact__intro-panel {
+      max-width: none;
+      width: 100%;
+      margin: 0 0 clamp(0.4rem, 1.2vw, 0.65rem);
+      padding: 0;
+    }
+    .contact__intro-panel h2,
+    .contact__intro-panel .contact__lead {
+      border-left: 4px solid var(--accent-deep);
+      box-shadow: var(--panel-shadow);
+      padding: 0.5rem 0.78rem 0.5rem 0.88rem;
+      margin-left: 0;
+      text-align: left;
+      background: var(--glass-surface-mid);
+      backdrop-filter: var(--glass-blur-mid);
+      -webkit-backdrop-filter: var(--glass-blur-mid);
+      border: 1px solid rgba(223, 168, 163, 0.42);
+      border-left-width: 4px;
+      border-left-color: var(--accent-deep);
+    }
+    .contact__intro-panel h2 {
+      margin-bottom: 0;
+      border-radius: 0.7rem 0.7rem 0 0;
+      border-bottom: none;
+      font-size: clamp(1.28rem, 3.6vw, 1.48rem);
+      line-height: 1.38;
+      letter-spacing: 0.03em;
+    }
+    .contact__intro-panel .contact__lead {
+      margin-bottom: 0;
+      max-width: none;
+      border-radius: 0 0 0.7rem 0.7rem;
+      border-top: none;
+      font-size: clamp(0.84rem, 2.4vw, 0.92rem);
+      line-height: 1.55;
+      letter-spacing: 0.02em;
+    }
+    .contact .inquiry-card {
+      padding-top: clamp(1.15rem, 3.2vw, 1.45rem);
+    }
+    .inquiry-card {
+      background: var(--glass-surface-mid);
+      backdrop-filter: var(--glass-blur-mid);
+      -webkit-backdrop-filter: var(--glass-blur-mid);
+      border-radius: 1.5rem;
+      padding: clamp(1.5rem, 4vw, 2.1rem);
+      border: 1px solid rgba(223, 168, 163, 0.4);
+      border-left: 5px solid var(--accent-deep);
+      box-shadow: var(--panel-shadow);
+    }
+    .form-grid {
+      display: grid;
+      gap: 1.1rem;
+    }
+    .form-grid label {
+      display: block;
+      font-size: 0.76rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--ink);
+      margin-bottom: 0.35rem;
+    }
+    .form-grid select,
+    .form-grid textarea,
+    .form-grid input[type="email"] {
+      width: 100%;
+      font-family: inherit;
+      font-size: 1rem;
+      padding: 0.72rem 0.95rem;
+      border-radius: 0.85rem;
+      border: 1.5px solid rgba(200, 140, 132, 0.5);
+      background: rgba(28, 22, 20, 0.88);
+      color: var(--ink-readable);
+      box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.25);
+    }
+    .form-grid textarea {
+      min-height: 96px;
+      resize: vertical;
+    }
+    .form-grid select:focus,
+    .form-grid textarea:focus,
+    .form-grid input[type="email"]:focus {
+      outline: 2px solid rgba(217, 125, 138, 0.45);
+      outline-offset: 2px;
+    }
+    .form-grid input[type="email"]:disabled {
+      opacity: 0.92;
+      cursor: default;
+    }
+    .contact-channels {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      width: 100%;
+      margin-top: 0.05rem;
+      gap: 0.45rem;
+    }
+    .contact-email-slot {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      text-align: left;
+      gap: 0.05rem;
+    }
+    .contact-email-slot label {
+      display: block;
+      width: auto;
+      font-size: 0.76rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--ink);
+      margin: 0;
+      line-height: 1.2;
+      text-align: left;
+    }
+    #contact-email-display {
+      display: block;
+      width: 100%;
+      max-width: 100%;
+      margin: 0;
+      font-size: 0.94rem;
+      font-weight: 500;
+      padding: 0;
+      line-height: 1.35;
+      letter-spacing: 0.01em;
+      text-align: left;
+      border: none;
+      border-radius: 0;
+      background: rgba(255, 252, 250, 0.1);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      box-shadow: none;
+      color: var(--ink-readable);
+    }
+    #contact-email-display:disabled {
+      opacity: 1;
+      cursor: default;
+      -webkit-text-fill-color: var(--ink-readable);
+    }
+    .form-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+    .form-actions--submit {
+      margin: -0.15rem 0 0;
+      padding: 0;
+      justify-content: center;
+      align-items: flex-start;
+      width: 100%;
+    }
+    .form-grid > div:has(#message) {
+      margin-bottom: -0.55rem;
+    }
+    .form-grid > div:has(#message) textarea {
+      margin-bottom: 0;
+    }
+    #inquiry-submit {
+      min-height: 2.75rem;
+    }
+    .form-actions--channels {
+      margin-top: 0.25rem;
+      padding-top: 0;
+      border-top: none;
+      justify-content: flex-start;
+      gap: 0.65rem;
+      width: 100%;
+    }
+    .form-actions--channels .btn {
+      flex: 0 1 auto;
+      max-width: 12.5rem;
+      min-width: min(100%, 10.5rem);
+      min-height: 2.75rem;
+      font-size: 0.78rem;
+      padding: 0.85rem 1.15rem;
+    }
+    .form-actions--channels .btn--linkedin {
+      max-width: 10.5rem;
+      min-width: auto;
+      min-height: 2.35rem;
+      font-size: 0.72rem;
+      padding: 0.55rem 0.9rem;
+      gap: 0.4rem;
+    }
+    .form-actions--channels .btn--linkedin .btn__icon {
+      width: 1.05rem;
+      height: 1.05rem;
+    }
+    .btn--social {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.55rem;
+      letter-spacing: 0.04em;
+      text-transform: none;
+    }
+    .btn--social .btn__icon {
+      width: 1.2rem;
+      height: 1.2rem;
+      flex-shrink: 0;
+      display: block;
+    }
+    .btn--linkedin {
+      --linkedin-brand: #0a66c2;
+      border-color: rgba(10, 102, 194, 0.42);
+    }
+    .btn--linkedin .btn__icon .linkedin-icon__tile {
+      fill: var(--linkedin-brand);
+    }
+    .btn--linkedin .btn__icon .linkedin-icon__mark {
+      fill: #ffffff;
+    }
+    .btn--linkedin:hover {
+      background: rgba(10, 102, 194, 0.12);
+      border-color: rgba(10, 102, 194, 0.58);
+    }
+    .form-status {
+      margin-top: 1rem;
+      font-size: 0.92rem;
+      text-align: center;
+      line-height: 1.65;
+      padding: 0.85rem 1rem;
+      border-radius: 1rem;
+      display: none;
+    }
+    .form-status.is-visible {
+      display: block;
+    }
+    .form-status--ok {
+      background: var(--pink-pale);
+      color: var(--ink);
+      border: 1px solid rgba(240, 168, 178, 0.55);
+    }
+    .form-status--err {
+      background: rgba(72, 40, 42, 0.75);
+      color: var(--ink);
+      border: 1px solid rgba(217, 125, 138, 0.45);
+    }
+
+    footer {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      text-align: center;
+      padding: 0.15rem 1.25rem clamp(1.25rem, 3vw, 1.85rem);
+      scroll-margin-bottom: 0;
+      margin-top: 0;
+      font-size: 0.84rem;
+      opacity: 1;
+      background: transparent;
+      border-top: none;
+    }
+    .finally {
+      font-family: var(--font-display);
+      font-weight: 500;
+      font-size: clamp(1.15rem, 3.8vw, 1.65rem);
+      line-height: 1.48;
+      letter-spacing: 0.06em;
+      color: var(--ink-readable);
+      max-width: 40rem;
+      margin: 0;
+      padding: 0;
+      white-space: pre-line;
+    }
+    @supports ((background-clip: text) or (-webkit-background-clip: text)) {
+      .finally {
+        color: transparent;
+        background: linear-gradient(120deg, var(--ink-readable) 8%, var(--moss-deep) 38%, var(--accent-deep) 92%);
+        -webkit-background-clip: text;
+        background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+    }
+    .finally-wrap {
+      position: relative;
+      max-width: 36rem;
+      width: 100%;
+      margin: 0 auto 0.45rem;
+      padding: 0.35rem clamp(0.85rem, 3vw, 1.25rem) 0.55rem;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: flex-start;
+      text-align: left;
+      background: var(--glass-surface-mid);
+      backdrop-filter: var(--glass-blur-mid);
+      -webkit-backdrop-filter: var(--glass-blur-mid);
+      border: 1px solid rgba(223, 168, 163, 0.42);
+      border-left: 5px solid var(--accent-deep);
+      border-radius: clamp(1rem, 2.8vw, 1.4rem);
+      box-shadow: var(--panel-shadow);
+    }
+    .finally-wrap::after {
+      content: "";
+      display: block;
+      height: 1px;
+      margin: 0.35rem 0 0;
+      width: min(14rem, 52vw);
+      background: linear-gradient(90deg, var(--accent-deep), transparent);
+      opacity: 0.55;
+      align-self: flex-start;
+    }
+    .finally-mark {
+      display: block;
+      font-size: 0.74rem;
+      font-weight: 600;
+      letter-spacing: 0.32em;
+      text-transform: uppercase;
+      color: var(--moss-deep);
+      margin: 0 0 0.25rem;
+      padding-top: 0.05rem;
+      opacity: 0.88;
+    }
+    .finally-wrap .finally {
+      align-self: stretch;
+    }
+    footer .reveal:not(.finally) {
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: var(--ink);
+      opacity: 0.9;
+    }
+
+    /* 日本語も英字版と同じ字サイズ・行間・字間（言語切替で見え方が変わらない） */
+    html[lang="ja"] body {
+      font-feature-settings: "palt" 1;
+      font-size: 1.05rem;
+      line-height: 1.75;
+    }
+    html[lang="ja"] .hero h1,
+    html[lang="ja"] .about-card h2,
+    html[lang="ja"] .case h3,
+    html[lang="ja"] .faq-title,
+    html[lang="ja"] .contact h2 {
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+    html[lang="ja"] .section-label {
+      letter-spacing: 0.38em;
+      font-weight: 500;
+    }
+    html[lang="ja"] .hero__tagline,
+    html[lang="ja"] .hero__note,
+    html[lang="ja"] .about-prose,
+    html[lang="ja"] .case dd,
+    html[lang="ja"] .contact__lead {
+      font-size: inherit;
+      letter-spacing: normal;
+      line-height: 1.75;
+    }
+    html[lang="ja"] .hero__note,
+    html[lang="ja"] .case dd {
+      line-height: 1.85;
+    }
+    html[lang="en"] .hero h1 {
+      letter-spacing: 0.02em;
+    }
+
+    /* ── Scroll reveal ── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition:
+        opacity 0.85s var(--ease),
+        transform 0.85s var(--ease);
+    }
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .reveal--delay-1 { transition-delay: 0.1s; }
+    .reveal--delay-2 { transition-delay: 0.2s; }
+    .reveal--delay-3 { transition-delay: 0.32s; }
+    .reveal--delay-4 { transition-delay: 0.44s; }
+    .finally-wrap.reveal,
+    .contact .finally-wrap.reveal {
+      opacity: 1;
+      transform: none;
+      transition: none;
+    }
+
+    .hero .reveal {
+      transform: translateY(36px);
+      color: var(--ink);
+    }
+    .hero .reveal.is-visible { transform: translateY(0); }
+    /* サイト表示後はヒーローが透明のまま残らないようにする */
+    body.is-ready:not(.intro-active) .hero .reveal {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    body.is-ready .marquee__track {
+      color: #3a2a28;
+    }
+    body.is-ready .hero .section-label,
+    body.is-ready .hero .badge,
+    body.is-ready .hero p,
+    body.is-ready .hero h1 {
+      color: var(--ink-readable);
+    }
+
+  /* PC ワイド: ぼかしを確実に有効化（タッチ判定の誤爆を避ける）— ライトテーマのみ淡色ガラス */
+    @media (min-width: 769px) {
+      .ambient__orb {
+        background: radial-gradient(
+          circle at 40% 36%,
+          rgba(206, 228, 244, 1) 0%,
+          rgba(142, 184, 218, 0.8) 24%,
+          rgba(104, 154, 198, 0.5) 42%,
+          rgba(78, 126, 174, 0.24) 58%,
+          transparent 72%
+        );
+        box-shadow:
+          0 0 88px rgba(112, 156, 196, 0.34),
+          inset 0 0 44px rgba(236, 246, 252, 0.24);
+      }
+      html.html-light-theme {
+        --glass-surface-strong:
+          linear-gradient(
+            148deg,
+            rgba(255, 244, 240, 0.7) 0%,
+            rgba(255, 208, 198, 0.54) 46%,
+            rgba(255, 226, 218, 0.62) 100%
+          );
+        --glass-blur-panel: blur(26px) saturate(1.52);
+        --glass-bar-surface:
+          linear-gradient(
+            180deg,
+            rgba(255, 249, 244, 0.78) 0%,
+            rgba(255, 240, 232, 0.62) 100%
+          );
+        --glass-surface-mid:
+          linear-gradient(
+            148deg,
+            rgba(255, 248, 246, 0.68) 0%,
+            rgba(255, 218, 208, 0.52) 46%,
+            rgba(255, 230, 224, 0.58) 100%
+          );
+      }
+      html.html-theme-dark {
+        --glass-blur-panel: blur(26px) saturate(1.48);
+      }
+      .top-bar,
+      .hero__inner,
+      #about .about-card,
+      .case,
+      .badge {
+        backdrop-filter: var(--glass-blur-panel);
+        -webkit-backdrop-filter: var(--glass-blur-panel);
+      }
+      .inquiry-card,
+      .contact__intro-panel h2,
+      .contact__intro-panel .contact__lead,
+      .finally-wrap {
+        backdrop-filter: var(--glass-blur-mid);
+        -webkit-backdrop-filter: var(--glass-blur-mid);
+      }
+    }
+
+    @media (max-width: 768px) {
+      /* レイアウト用のみ。文字サイズ・字間・文章は PC と同じルールを使う */
+      html.html-light-theme {
+        --glass-surface-strong:
+          linear-gradient(
+            148deg,
+            rgba(255, 244, 240, 0.7) 0%,
+            rgba(255, 208, 198, 0.54) 46%,
+            rgba(255, 226, 218, 0.62) 100%
+          );
+        --glass-blur-panel: blur(26px) saturate(1.52);
+        --glass-bar-surface:
+          linear-gradient(
+            180deg,
+            rgba(255, 249, 244, 0.78) 0%,
+            rgba(255, 240, 232, 0.62) 100%
+          );
+        --glass-surface-mid:
+          linear-gradient(
+            148deg,
+            rgba(255, 248, 246, 0.68) 0%,
+            rgba(255, 218, 208, 0.52) 46%,
+            rgba(255, 230, 224, 0.58) 100%
+          );
+      }
+      html.html-theme-dark {
+        --glass-blur-panel: blur(26px) saturate(1.48);
+      }
+      .top-bar,
+      .hero__inner,
+      #about .about-card,
+      .case,
+      .badge {
+        backdrop-filter: var(--glass-blur-panel);
+        -webkit-backdrop-filter: var(--glass-blur-panel);
+      }
+      .inquiry-card,
+      .contact__intro-panel h2,
+      .contact__intro-panel .contact__lead,
+      .finally-wrap {
+        backdrop-filter: var(--glass-blur-mid);
+        -webkit-backdrop-filter: var(--glass-blur-mid);
+      }
+      .top-bar {
+        /* 1行のまま：左右を中央寄りに、端への寄りすぎを避ける */
+        display: flex;
+        flex-wrap: nowrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.35rem;
+        padding-top: max(0.4rem, env(safe-area-inset-top, 0px));
+        padding-bottom: 0.4rem;
+        padding-left: max(1.35rem, env(safe-area-inset-left, 0px));
+        padding-right: max(1.35rem, env(safe-area-inset-right, 0px));
+        box-sizing: border-box;
+        width: 100%;
+        max-width: 100%;
+        overflow: visible;
+      }
+      .section {
+        padding-left: max(1.1rem, env(safe-area-inset-left, 0px));
+        padding-right: max(1.1rem, env(safe-area-inset-right, 0px));
+      }
+      .top-bar__mark {
+        flex: 0 1 auto;
+        max-width: min(48vw, 12rem);
+        min-width: 0;
+        gap: 0.28rem;
+      }
+      .top-bar__mark-icon {
+        width: 2.7rem;
+        height: 2.7rem;
+      }
+      .top-bar__mark-name {
+        font-size: 0.88rem;
+        font-weight: 700;
+        min-width: 0;
+        flex-shrink: 1;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+      .top-bar__right {
+        display: flex;
+        flex: 1 1 auto;
+        flex-shrink: 1;
+        min-width: 0;
+        width: auto;
+        justify-content: flex-end;
+        align-items: center;
+        gap: 0.22rem;
+        margin: 0;
+        overflow: visible;
+      }
+      .top-bar .lang-toggle {
+        flex-shrink: 0;
+      }
+      .top-bar nav {
+        display: flex;
+        flex: 0 1 auto;
+        flex-wrap: nowrap;
+        min-width: 0;
+        gap: 0.28rem;
+        overflow: visible;
+      }
+      .top-bar nav a {
+        font-size: 0.58rem;
+        letter-spacing: 0.03em;
+        padding: 0.2rem 0;
+        min-height: 1.7rem;
+        flex-shrink: 0;
+      }
+      html[lang="ja"] .top-bar nav a:not([href="#contact"]) {
+        letter-spacing: 0.02em;
+        font-size: 0.58rem;
+      }
+      /* specificity: beat `.top-bar a.top-bar__contact` desktop padding/font */
+      .top-bar__contact,
+      .top-bar a.top-bar__contact {
+        order: 2;
+        flex: 0 0 auto;
+        flex-shrink: 0;
+        font-size: 0.52rem !important;
+        letter-spacing: 0.02em;
+        padding: 0.22rem 0.42rem !important;
+        min-height: 1.45rem;
+        max-width: none;
+        overflow: visible;
+        white-space: nowrap;
+        box-sizing: border-box;
+      }
+      .top-bar__right nav { order: 1; }
+      .top-bar__right .lang-toggle { order: 0; }
+      .lang-toggle button {
+        padding: 0.18rem 0.28rem;
+        font-size: 0.52rem;
+      }
+      /* 枠内に収める・タイトルの暴走改行を抑える */
+      .hero__inner,
+      .about-card,
+      .case,
+      .faq-item,
+      .inquiry-card,
+      .contact__intro-panel,
+      .finally-wrap {
+        max-width: 100%;
+        overflow-x: clip;
+        overflow-y: visible;
+        box-sizing: border-box;
+      }
+      .hero .section-label {
+        white-space: nowrap;
+        letter-spacing: 0.02em;
+        text-transform: none;
+        max-width: 100%;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        font-size: clamp(1.05rem, 4.6vw, 1.45rem);
+      }
+      html[lang="ja"] .hero .section-label {
+        letter-spacing: 0.1em;
+      }
+      .hero__role {
+        font-size: clamp(0.95rem, 3.8vw, 1.15rem);
+        line-height: 1.45;
+        overflow-wrap: anywhere;
+        word-break: keep-all;
+        max-width: 100%;
+      }
+      html[lang="ja"] .hero__role {
+        line-break: strict;
+      }
+      .hero h1 {
+        font-size: clamp(2.2rem, 9.5vw, 3.2rem);
+        overflow-wrap: normal;
+        word-break: keep-all;
+        line-break: strict;
+        white-space: nowrap;
+        max-width: 100%;
+      }
+      html[lang="en"] .hero h1 {
+        white-space: normal;
+        overflow-wrap: anywhere;
+      }
+      .badge-row {
+        max-width: 100%;
+      }
+      .badge {
+        max-width: 100%;
+        white-space: normal;
+        overflow-wrap: anywhere;
+        line-height: 1.35;
+      }
+      .about-card h2,
+      .case h3,
+      .faq-title,
+      .contact h2 {
+        overflow-wrap: anywhere;
+        max-width: 100%;
+      }
+      .about-prose,
+      .case dd,
+      .faq-item .faq-a,
+      .hero__tagline,
+      .hero__note,
+      .contact__lead {
+        overflow-wrap: break-word;
+        word-break: break-word;
+        max-width: 100%;
+      }
+      .section-label {
+        letter-spacing: 0.16em;
+        max-width: 100%;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      html[lang="ja"] .section-label {
+        letter-spacing: 0.2em;
+      }
+      .hero__brand-icon {
+        width: 3.4rem;
+        height: 3.4rem;
+      }
+      main {
+        padding-bottom: env(safe-area-inset-bottom, 0px);
+      }
+      footer {
+        padding-bottom: max(2rem, env(safe-area-inset-bottom, 0px));
+      }
+    }
+
+    @media (max-width: 520px) {
+      .top-bar {
+        gap: 0.28rem;
+        padding-left: max(1.5rem, env(safe-area-inset-left, 0px));
+        padding-right: max(1.5rem, env(safe-area-inset-right, 0px));
+      }
+      .top-bar__mark {
+        max-width: min(42vw, 9.5rem);
+        gap: 0.18rem;
+      }
+      .top-bar__mark-icon {
+        width: 2.15rem;
+        height: 2.15rem;
+      }
+      .top-bar__mark-name {
+        font-size: 0.72rem;
+        font-weight: 700;
+      }
+      .top-bar__right {
+        gap: 0.1rem;
+      }
+      .top-bar nav {
+        gap: 0.12rem;
+      }
+      .top-bar nav a {
+        font-size: 0.44rem;
+        letter-spacing: 0.015em;
+        min-height: 1.3rem;
+      }
+      .top-bar__contact,
+      .top-bar a.top-bar__contact {
+        font-size: 0.42rem !important;
+        letter-spacing: 0.015em;
+        padding: 0.14rem 0.3rem !important;
+        min-height: 1.2rem;
+      }
+      .lang-toggle button {
+        padding: 0.1rem 0.18rem;
+        font-size: 0.42rem;
+      }
+      .inquiry-card { padding: 1.25rem 1.15rem; }
+      .form-actions--channels .btn {
+        width: 100%;
+        max-width: none;
+      }
+      footer { margin-top: 0.65rem; }
+    }
+
+    html.html-theme-dark,
+    html.html-theme-dark body {
+      color-scheme: dark;
+    }
+    /* ダーク：文字・ラベルをパネル上でもはっきり */
+    html.html-theme-dark .top-bar__mark,
+    html.html-theme-dark .top-bar nav a:not([href="#contact"]) {
+      color: var(--ink-readable);
+    }
+    html.html-theme-dark .top-bar__mark-icon,
+    html.html-theme-dark .hero__brand-icon {
+      background: transparent !important;
+      box-shadow: none;
+    }
+    html.html-theme-dark .ambient__orb {
+      background: radial-gradient(
+        circle at 40% 36%,
+        rgba(186, 220, 246, 0.95) 0%,
+        rgba(118, 168, 214, 0.62) 26%,
+        rgba(78, 128, 182, 0.36) 48%,
+        rgba(52, 96, 148, 0.16) 64%,
+        transparent 76%
+      );
+      box-shadow:
+        0 0 80px rgba(100, 150, 200, 0.32),
+        inset 0 0 36px rgba(210, 232, 248, 0.16);
+    }
+    html.html-theme-dark body {
+      background-color: #101614;
+      background-image: linear-gradient(168deg, #161e1a 0%, #121816 42%, #0c100e 100%);
+    }
+    html.html-theme-dark .textile-ground {
+      background-color: #101614;
+      background-image:
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96'%3E%3Crect width='48' height='48' fill='%2378a888' fill-opacity='0.36'/%3E%3Crect x='48' y='48' width='48' height='48' fill='%2378a888' fill-opacity='0.36'/%3E%3C/svg%3E"),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96'%3E%3Crect width='48' height='48' fill='%23a8c8b4' fill-opacity='0.14'/%3E%3Crect x='48' y='48' width='48' height='48' fill='%23a8c8b4' fill-opacity='0.14'/%3E%3C/svg%3E"),
+        linear-gradient(
+          108deg,
+          transparent 0%,
+          rgba(230, 238, 248, 0.1) 22%,
+          transparent 48%,
+          rgba(130, 58, 62, 0.22) 100%
+        ),
+        radial-gradient(ellipse 60% 46% at 96% -6%, rgba(214, 96, 88, 0.38), transparent 58%),
+        radial-gradient(ellipse 52% 40% at 2% 104%, rgba(72, 118, 88, 0.28), transparent 60%),
+        radial-gradient(ellipse 48% 36% at 80% 94%, rgba(180, 110, 80, 0.18), transparent 62%),
+        radial-gradient(ellipse 62% 46% at 0% 6%, rgba(56, 98, 156, 0.28), transparent 58%);
+      background-size:
+        96px 96px,
+        96px 96px,
+        100% 100%,
+        100% 100%,
+        100% 100%,
+        100% 100%,
+        100% 100%;
+      background-position:
+        0 0,
+        48px 48px,
+        0 0,
+        0 0,
+        0 0,
+        0 0,
+        0 0;
+    }
+    html.html-theme-dark .section-label,
+    html.html-theme-dark .hero h1,
+    html.html-theme-dark .about-card h2,
+    html.html-theme-dark .case h3,
+    html.html-theme-dark .contact h2,
+    html.html-theme-dark .faq-title,
+    html.html-theme-dark .faq-item summary,
+    html.html-theme-dark .faq-item .faq-a,
+    html.html-theme-dark .about-prose,
+    html.html-theme-dark .about-prose strong,
+    html.html-theme-dark .case dd,
+    html.html-theme-dark .contact__lead,
+    html.html-theme-dark .hero__role,
+    html.html-theme-dark .hero__tagline,
+    html.html-theme-dark .hero__note {
+      color: var(--ink-readable);
+    }
+    html.html-theme-dark .section-head {
+      background: color-mix(in srgb, #1a221c 82%, transparent);
+      border-color: rgba(168, 140, 120, 0.28);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.22);
+    }
+    html.html-theme-dark .section-num,
+    html.html-theme-dark #contact .section-label {
+      color: var(--accent-deep);
+      opacity: 1;
+    }
+    html.html-theme-dark #work .section-num {
+      color: var(--moss-deep);
+    }
+    html.html-theme-dark .case-meta,
+    html.html-theme-dark .about-skills-label,
+    html.html-theme-dark .finally-mark {
+      color: var(--moss-deep);
+      opacity: 1;
+    }
+    html.html-theme-dark .case dt,
+    html.html-theme-dark .page-intro__hello,
+    html.html-theme-dark .page-intro__catch-sub,
+    html.html-theme-dark .cred-grid dt {
+      color: var(--accent-deep);
+    }
+    html.html-theme-dark .page-intro__name,
+    html.html-theme-dark .page-intro__catchline,
+    html.html-theme-dark .page-intro__verse {
+      color: var(--ink-readable);
+    }
+    /* ダーク・イントロ：オーブが明るく広がる区間で文字を暗色へ（明文字×明サークル回避） */
+    @keyframes intro-dark-text-color {
+      0%, 26% {
+        color: #fffaf7;
+        text-shadow: 0 2px 28px rgba(0, 0, 0, 0.42);
+      }
+      30% {
+        color: #f0e0dc;
+        text-shadow: 0 1px 20px rgba(0, 0, 0, 0.28), 0 0 40px rgba(255, 248, 245, 0.22);
+      }
+      36% {
+        color: #8a7068;
+        text-shadow: 0 1px 16px rgba(255, 248, 245, 0.35);
+      }
+      40%, 58% {
+        color: #2b211f;
+        text-shadow: 0 1px 12px rgba(255, 248, 245, 0.28);
+      }
+      64% {
+        color: #3d302c;
+        text-shadow: 0 1px 10px rgba(255, 248, 245, 0.18);
+      }
+      72%, 100% {
+        color: #2b211f;
+        text-shadow: none;
+      }
+    }
+    html.html-theme-dark .page-intro.is-running .page-intro__name {
+      animation: intro-dark-text-color var(--intro-run) linear forwards;
+    }
+    html.html-theme-dark .page-intro.is-running .page-intro__verse {
+      animation:
+        intro-verse-tl 0.55s var(--ease) var(--verse-in) forwards,
+        intro-dark-text-color var(--intro-run) linear forwards;
+    }
+    html.html-theme-dark .page-intro__tag {
+      color: var(--moss-deep);
+    }
+    html.html-theme-dark .cred-grid dd {
+      color: var(--ink-readable);
+    }
+    html.html-theme-dark .form-grid label,
+    html.html-theme-dark .contact-email-slot label {
+      color: var(--accent-deep);
+    }
+    html.html-theme-dark .marquee__track {
+      color: #3a2a28;
+      text-shadow: none;
+    }
+    html.html-theme-dark .marquee__track span::after {
+      color: #6a4842;
+    }
+    html.html-theme-dark .marquee-wrap {
+      border-block-color: rgba(200, 140, 120, 0.4);
+      background-color: #e5aea4;
+      -webkit-animation: marquee-bg-red-orange 10s ease-in-out infinite;
+      animation: marquee-bg-red-orange 10s ease-in-out infinite;
+    }
+    /* ライト同型：明るいトラック＋選択側だけ黒ピル（色は薄茶×黒） */
+    html.html-theme-dark .lang-toggle {
+      background: #eadcd2;
+      border-color: rgba(186, 158, 148, 0.62);
+    }
+    html.html-theme-dark .lang-toggle button.is-active {
+      background: #1a1210;
+      color: #fffaf7;
+    }
+    html.html-theme-dark .lang-toggle button:not(.is-active) {
+      color: #5c4840;
+      background: transparent;
+    }
+    html.html-theme-dark .lang-toggle button:not(.is-active):hover {
+      background: #dcc8bc;
+      color: #3d3028;
+    }
+    html.html-theme-dark .top-bar__contact {
+      color: #1a1210;
+      background: linear-gradient(
+        165deg,
+        #f8d4cc 0%,
+        #f0b4ac 52%,
+        #e8a098 100%
+      );
+      border: 1.5px solid rgba(248, 210, 202, 0.72);
+      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.28);
+    }
+    html.html-theme-dark .top-bar__contact:hover {
+      color: #2b211f;
+      background: linear-gradient(165deg, #ffe8e2 0%, #f5c0b8 100%);
+      border-color: rgba(255, 228, 220, 0.85);
+    }
+    html.html-theme-dark .pill-list li {
+      background:
+        linear-gradient(
+          148deg,
+          rgba(62, 50, 48, 0.94) 0%,
+          rgba(82, 62, 56, 0.88) 52%,
+          rgba(70, 54, 50, 0.92) 100%
+        );
+      border-color: rgba(220, 150, 142, 0.55);
+      color: var(--ink-readable);
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.28);
+    }
+    html.html-theme-dark .pill-list li:hover {
+      background:
+        linear-gradient(
+          148deg,
+          rgba(72, 58, 54, 0.98) 0%,
+          rgba(96, 68, 60, 0.92) 48%,
+          rgba(82, 60, 54, 0.96) 100%
+        );
+      border-color: rgba(235, 168, 158, 0.65);
+    }
+    html.html-theme-dark .cases {
+      background:
+        linear-gradient(
+          180deg,
+          transparent 0%,
+          rgba(138, 158, 128, 0.12) 10%,
+          rgba(200, 120, 110, 0.06) 28%,
+          rgba(138, 158, 128, 0.1) 62%,
+          rgba(200, 120, 110, 0.05) 88%,
+          transparent 100%
+        );
+    }
+    html.html-theme-dark footer .reveal:not(.finally) {
+      color: var(--ink-readable);
+      opacity: 0.95;
+    }
+
+    /* 比較用：従来ライト配色 — ?lighttest=1 または ?theme=light */
+    html.html-light-theme {
+      color-scheme: light;
+      --bg-base: #f3eee4;
+      --cream: #f7f2e8;
+      --accent: #d88880;
+      --accent-deep: #b86860;
+      --moss: #8a9b7e;
+      --moss-pale: #e3ebe0;
+      --moss-deep: #65785c;
+      --moss-wash: rgba(120, 156, 188, 0.28);
+      --moss-wash-soft: rgba(120, 156, 188, 0.16);
+      --ink: #3d2c2a;
+      --ink-soft: #f7f0eb;
+      --ink-readable: #2b211f;
+      --pink-deep: #8a5e5a;
+      --pink-pale: #f6e4de;
+      --pink-hot: #e8b0a6;
+      --pink-deep: color-mix(in srgb, var(--accent-deep) 52%, var(--ink));
+      --pink-pale: color-mix(in srgb, var(--cream) 58%, var(--accent));
+      --pink-hot: color-mix(in srgb, var(--cream) 36%, var(--accent-deep));
+      --panel-shadow:
+        -8px 0 18px -8px rgba(61, 44, 42, 0.1),
+        0 10px 28px rgba(61, 44, 42, 0.04);
+      --white: color-mix(in srgb, var(--cream) 92%, white);
+      --glass-surface-soft:
+        linear-gradient(148deg, rgba(255, 250, 244, 0.2) 0%, rgba(255, 232, 210, 0.1) 46%, rgba(255, 244, 232, 0.14) 100%);
+      --glass-surface-mid:
+        linear-gradient(148deg, rgba(255, 248, 246, 0.58) 0%, rgba(255, 226, 218, 0.44) 46%, rgba(255, 236, 230, 0.5) 100%);
+      --glass-surface-strong:
+        linear-gradient(148deg, rgba(255, 242, 238, 0.66) 0%, rgba(255, 205, 198, 0.5) 46%, rgba(255, 222, 214, 0.58) 100%);
+      --glass-bar-surface:
+        linear-gradient(180deg, rgba(255, 248, 241, 0.68) 0%, rgba(255, 242, 234, 0.52) 100%);
+    }
+    html.html-light-theme body {
+      color-scheme: light;
+      /* 市松は .textile-ground に移し、イントロ後フェード。body は生成り下地のみ */
+      background-color: #efe6d2;
+      background-image: linear-gradient(168deg, #f4ecdf 0%, #ebe2d0 38%, #e6ddd0 62%, #f0d8cc 100%);
+      color: var(--ink);
+    }
+    html.html-light-theme .textile-ground {
+      background-color: #efe6d2;
+    }
+    html.html-light-theme .marquee-wrap {
+      border-block-color: rgba(220, 160, 140, 0.42);
+      background-color: #f0c4bc;
+      -webkit-animation: marquee-bg-red-orange-light 10s ease-in-out infinite;
+      animation: marquee-bg-red-orange-light 10s ease-in-out infinite;
+    }
+    html.html-light-theme .marquee__track {
+      color: #3a2a28;
+    }
+    html.html-light-theme .btn--primary {
+      background: var(--ink);
+      color: var(--white);
+      box-shadow: 0 12px 32px rgba(61, 44, 42, 0.16);
+    }
+    html.html-light-theme .hero .badge {
+      color: var(--accent-deep);
+      border-color: rgba(184, 104, 96, 0.62);
+      background: linear-gradient(148deg, rgba(255, 250, 246, 0.95) 0%, rgba(255, 212, 202, 0.8) 48%, rgba(255, 232, 224, 0.9) 100%);
+      box-shadow: 0 6px 16px rgba(184, 104, 96, 0.18), inset 0 1px 0 rgba(255, 252, 250, 0.75);
+    }
+    html.html-light-theme .page-intro {
+      background-color: #ebc8c0;
+      background-image:
+        radial-gradient(ellipse 95% 72% at 50% 38%, rgba(210, 118, 108, 0.58), transparent 64%),
+        radial-gradient(ellipse 55% 48% at 12% 78%, rgba(188, 98, 90, 0.42), transparent 54%),
+        radial-gradient(ellipse 50% 42% at 92% 18%, rgba(218, 138, 128, 0.48), transparent 50%),
+        radial-gradient(ellipse 42% 36% at 18% 88%, var(--moss-wash-soft), transparent 52%);
+    }
+    html.html-light-theme .lang-toggle {
+      background: var(--white);
+      border-color: rgba(240, 168, 178, 0.55);
+    }
+    html.html-light-theme .lang-toggle button.is-active {
+      background: var(--ink);
+      color: var(--white);
+    }
+    html.html-light-theme .lang-toggle button:not(.is-active) {
+      color: var(--ink-readable);
+    }
+    html.html-light-theme .lang-toggle button:not(.is-active):hover {
+      background: var(--pink-pale);
+    }
+    html.html-light-theme .btn--outline {
+      background: rgba(255, 252, 250, 0.94);
+      color: var(--ink-readable);
+      border: 1.5px solid rgba(184, 122, 116, 0.5);
+      box-shadow: 0 6px 18px rgba(61, 44, 42, 0.06);
+    }
+    html.html-light-theme .btn--outline:hover {
+      background: var(--pink-pale);
+      border-color: rgba(184, 104, 96, 0.55);
+    }
+    html.html-light-theme .btn--linkedin {
+      border-color: rgba(10, 102, 194, 0.4);
+    }
+    html.html-light-theme .btn--linkedin:hover {
+      background: rgba(10, 102, 194, 0.1);
+      border-color: rgba(10, 102, 194, 0.52);
+    }
+    html.html-light-theme .form-grid select,
+    html.html-light-theme .form-grid textarea,
+    html.html-light-theme .form-grid input[type="email"] {
+      background: rgba(255, 245, 238, 0.88);
+      color: var(--ink-readable);
+      border-color: rgba(184, 122, 116, 0.72);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      /* 上部ティッカーは JS 駆動のためここでは止めない（要望どおり流す） */
+      .marquee-wrap,
+      .marquee-wrap::before { animation: none; }
+      .textile-ground {
+        opacity: 1;
+      }
+      .ambient,
+      body.is-ready .ambient {
+        opacity: 1;
+        transition: none;
+      }
+      .ambient__orb,
+      .page-intro.is-running { --intro-run: 4.05s; }
+      body.is-ready .site-chrome,
+      body.is-ready .top-bar,
+      body.is-ready .marquee-wrap,
+      body.is-ready main,
+      body.is-ready footer { opacity: 1; transition: none; }
+      .reveal {
+        opacity: 1;
+        transform: none;
+        filter: none;
+        transition: none;
+      }
+      .btn, .badge, .case, .about-card, .pill-list li { transition: none; }
+    }
+  </style>
+</head>
+<body class="intro-active">
+  <div class="textile-ground" aria-hidden="true"></div>
+  <div class="scroll-scenes" id="scroll-scenes" aria-hidden="true">
+    <div class="scroll-scene scroll-scene--0" data-scene="0"></div>
+    <div class="scroll-scene scroll-scene--1" data-scene="1"></div>
+    <div class="scroll-scene scroll-scene--2" data-scene="2"></div>
+    <div class="scroll-scene scroll-scene--3" data-scene="3"></div>
+  </div>
+  <div id="page-intro" class="page-intro" role="dialog" aria-modal="true" aria-labelledby="intro-name">
+    <div class="page-intro__scrub" aria-hidden="true"></div>
+    <div class="page-intro__orb"></div>
+    <div class="page-intro__copy page-intro__copy--solo">
+      <p class="page-intro__name" id="intro-name" data-i18n="person_name">Rie Kinjyou</p>
+      <p class="page-intro__verse" id="intro-verse" data-i18n="intro_verse" lang="en">A soft light for every word.</p>
+    </div>
+    <div class="page-intro__curtain page-intro__curtain--top"></div>
+    <div class="page-intro__curtain page-intro__curtain--bottom"></div>
+  </div>
+
+  <div class="site-chrome" id="site-chrome">
+  <header class="top-bar">
+    <a class="top-bar__mark" href="#hero" title="Rie Kinjyou">
+      <img class="top-bar__mark-icon" id="brand-icon" src="./shisa-r-logo.png?v=35" alt="" width="120" height="120" decoding="async" />
+      <span class="top-bar__mark-name" data-i18n="person_name">Rie Kinjyou</span>
+    </a>
+    <div class="top-bar__right">
+      <div class="lang-toggle notranslate" role="group" aria-label="Language" translate="no">
+        <button type="button" class="is-active" data-lang="en" id="lang-en" aria-pressed="true" onclick="window.setPortfolioLang('en')">EN</button>
+        <button type="button" data-lang="ja" id="lang-ja" aria-pressed="false" onclick="window.setPortfolioLang('ja')">JP</button>
+      </div>
+      <a class="top-bar__contact" href="#contact" data-i18n="nav_contact">Contact</a>
+      <nav aria-label="Page sections">
+        <a href="#about" data-i18n="nav_about">About</a>
+        <a href="#work" data-i18n="nav_work">Work</a>
+        <a href="#faq" data-i18n="nav_faq">QA</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="marquee-wrap" aria-hidden="true">
+    <div class="marquee" id="marquee-inner"></div>
+  </div>
+  </div>
+  <div class="site-chrome-spacer" id="site-chrome-spacer" aria-hidden="true"></div>
+
+  <div class="ambient" aria-hidden="true">
+    <div class="ambient__orb ambient__orb--1"></div>
+    <div class="ambient__orb ambient__orb--2"></div>
+    <div class="ambient__orb ambient__orb--3"></div>
+    <div class="ambient__orb ambient__orb--4"></div>
+    <div class="ambient__orb ambient__orb--5"></div>
+  </div>
+
+  <div id="site-scroll" tabindex="-1">
+  <a class="skip" href="#main">Skip to content</a>
+
+  <main id="main">
+    <section class="section hero" id="hero" aria-labelledby="hero-title">
+      <div class="hero__inner">
+        <div class="badge-row reveal" aria-label="Highlights">
+          <span class="badge" data-i18n="badge_1">Upwork Rising Talent</span>
+          <span class="badge" data-i18n="badge_2">Native Japanese</span>
+          <span class="badge" data-i18n="badge_3">Living in Japan</span>
+        </div>
+        <div class="hero__brand-row reveal reveal--delay-1">
+          <img class="hero__brand-icon" id="hero-brand-icon" src="./shisa-r-logo.png?v=35" alt="" width="80" height="80" decoding="async" />
+          <p class="section-label" data-i18n="brand_name">RienoWorks</p>
+        </div>
+        <h1 id="hero-title" class="reveal reveal--delay-2" data-i18n="person_name">Rie Kinjyou</h1>
+        <p class="hero__role reveal reveal--delay-2" data-i18n="hero_role">Japanese Localization Specialist</p>
+        <p class="hero__tagline reveal reveal--delay-3" data-i18n="hero_tagline">Japanese that reads naturally for product UI, training, and AI workflows.</p>
+        <p class="hero__note reveal reveal--delay-3" data-i18n="hero_note">I help teams polish machine-rough Japanese before it reaches users: translation, transcript QA, and guideline-based language checks. Async-first, scope confirmed up front.</p>
+        <div class="reveal reveal--delay-4">
+          <a class="btn btn--primary" href="#contact" data-i18n="hero_cta">Discuss your project</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="about" aria-labelledby="about-title" style="overflow-anchor: none;">
+      <div class="section-column">
+      <div class="section-head">
+        <span class="section-num">01</span>
+        <p class="section-label" id="about-section-label">about</p>
+      </div>
+      <div class="about-card">
+        <h2 id="about-title" data-i18n="about_title">Japanese quality you can hand off with confidence</h2>
+        <div class="about-prose" data-i18n-html="about_body" data-i18n-html-lang="en"><p>I am a native Japanese freelancer based in <strong>Okinawa, Japan</strong>, running <strong>Rieno Works</strong> since 9 September 2026.</p><p>On Upwork: <strong>Japanese Language Specialist | Translation &amp; AI</strong> (Rising Talent).</p><p>Core offers — <strong>AI evaluation and improvement</strong>, <strong>Japanese localization</strong> (translation, transcript review, copy for sites and landing pages).</p><p><strong>Background</strong><br>Information business at college; Japanese manual production at Data Cube Co., Ltd. (2007–2008).</p><p>Digital Growth Academia remote internship (Apr–Oct 2026): transcription, AI transcript fixes to guidelines, document formatting, Slack coordination.</p><p><strong>Strengths</strong><br>EN→JA translation and copy without “translationese.”<br>AI transcript review.<br>Guided voice and conversation recording.<br>Careful data entry and document work.</p><p>For Japanese AI outputs I check clarity and whether steps were followed.</p><p><strong>Systems Administrator Examination</strong> (Japan, 2007).</p><p><strong>How I work</strong><br>Remote from Okinawa.<br>Confirm scope, deadline, and requirements before quoting.<br>I ask when anything is unclear; I do not claim skills I have not practiced.</p><p>Building toward <strong>AI Language Specialist</strong> work centered on Japanese quality.</p></div>
+
+        <dl class="cred-grid">
+          <dt data-i18n="cred_edu_label">Education</dt>
+          <dd data-i18n="cred_edu">International College of Electronic Business — Information Business (graduated March 2008)</dd>
+          <dt data-i18n="cred_cert_label">Selected credentials</dt>
+          <dd class="cert-skills" data-i18n="cred_cert">Systems Administrator Examination (Japan, 2007); MOS Word &amp; Excel Expert, MOS Access; Kanji Kentei Level 2; Word Processor Level 1 (Japan); English proficiency test Level 2 (Japan)</dd>
+        </dl>
+
+        <p class="about-skills-label" id="about-skills-heading" data-i18n="skills_label">Skills &amp; services</p>
+        <ul class="pill-list" aria-labelledby="about-skills-heading">
+          <li data-i18n="pill_1">EN → JA translation &amp; Japanese copywriting</li>
+          <li data-i18n="pill_2">Japanese localization (UI, LP, web, product copy)</li>
+          <li data-i18n="pill_3">AI evaluation &amp; transcription review</li>
+          <li data-i18n="pill_4">Voice &amp; conversation recording (guided projects)</li>
+          <li data-i18n="pill_5">Business document formatting &amp; data entry</li>
+        </ul>
+      </div>
+      </div>
+    </section>
+
+    <section class="section cases" id="work" aria-labelledby="work-title">
+      <div class="section-column">
+      <div class="section-head reveal">
+        <span class="section-num">02</span>
+        <p class="section-label">case work</p>
+      </div>
+      <h2 id="work-title" class="visually-hidden" style="position:absolute;width:1px;height:1px;overflow:hidden;">Case work</h2>
+
+      <article class="case reveal reveal--delay-1">
+        <p class="case-meta" data-i18n="case1_meta">Digital Growth Academia · Remote internship · 2026</p>
+        <h3 data-i18n="case1_title">AI transcription &amp; training materials</h3>
+        <dl>
+          <dt data-i18n="case_challenge">Challenge</dt>
+          <dd data-i18n="case1_challenge">Video and audio for an IT training program needed accurate Japanese text; raw AI transcripts contained errors and inconsistencies.</dd>
+          <dt data-i18n="case_approach">Approach</dt>
+          <dd data-i18n="case1_approach">Delivered time-bound transcription work, reviewed AI-generated text against guidelines, adjusted PowerPoint materials, and coordinated questions via Slack and the program’s delivery tools.</dd>
+          <dt data-i18n="case_outcome">Outcome</dt>
+          <dd data-i18n="case1_outcome">Provided corrected Japanese text and formatted materials suitable for training use, with issues caught before learners saw them.</dd>
+        </dl>
+      </article>
+
+      <article class="case reveal reveal--delay-2">
+        <p class="case-meta" data-i18n="case2_meta">Data Cube Co., Ltd. · 2007–2008</p>
+        <h3 data-i18n="case2_title">Japanese product documentation</h3>
+        <dl>
+          <dt data-i18n="case_challenge">Challenge</dt>
+          <dd data-i18n="case2_challenge">Technical products required clear Japanese manuals and supporting documentation.</dd>
+          <dt data-i18n="case_approach">Approach</dt>
+          <dd data-i18n="case2_approach">Supported Japanese manual production workflows—structuring explanations, maintaining consistency, and meeting documentation standards.</dd>
+          <dt data-i18n="case_outcome">Outcome</dt>
+          <dd data-i18n="case2_outcome">Built a foundation in long-form Japanese technical writing that still informs how I approach localization and review today.</dd>
+        </dl>
+      </article>
+
+      <article class="case reveal reveal--delay-3">
+        <p class="case-meta" data-i18n="case3_meta">Municipal digital program · Selected participant</p>
+        <h3 data-i18n="case3_title">Town PR video &amp; slide presentation</h3>
+        <dl>
+          <dt data-i18n="case_challenge">Challenge</dt>
+          <dd data-i18n="case3_challenge">A town needed an accessible way to share local appeal within a digital learning cohort.</dd>
+          <dt data-i18n="case_approach">Approach</dt>
+          <dd data-i18n="case3_approach">After advancing through a selective application process (90+ applicants, 20 seats), edited the PR video in Filmora and presented the town’s story with slide decks built in Canva.</dd>
+          <dt data-i18n="case_outcome">Outcome</dt>
+          <dd data-i18n="case3_outcome">Delivered a finished video and slide presentation that communicated the town’s story to program stakeholders and peers.</dd>
+        </dl>
+      </article>
+
+      <article class="case reveal reveal--delay-4">
+        <p class="case-meta" data-i18n="case4_meta">Freelance · Japanese conversation recording · 2025–2026</p>
+        <h3 data-i18n="case4_title">Paired &amp; group talk recording</h3>
+        <dl>
+          <dt data-i18n="case_challenge">Challenge</dt>
+          <dd data-i18n="case4_challenge">Clients needed natural Japanese conversation audio that followed strict recording guidelines; sessions had to be set up correctly before going live.</dd>
+          <dt data-i18n="case_approach">Approach</dt>
+          <dd data-i18n="case4_approach">Completed trial runs and environment checks (apps, audio, screenshots as requested), coordinated with partners on the client platform—including paired calls and a group talk recording cohort—and followed each project’s steps for signing and delivery.</dd>
+          <dt data-i18n="case_outcome">Outcome</dt>
+          <dd data-i18n="case4_outcome">Finished the assigned call volume within the project cap (about 20 calls, up to five hours total) and received payment after delivery.</dd>
+        </dl>
+      </article>
+      </div>
+    </section>
+
+    <section class="section faq" id="faq" aria-labelledby="faq-title">
+      <div class="section-column">
+        <div class="section-head reveal">
+          <span class="section-num">03</span>
+          <p class="section-label" data-i18n="faq_label">QA</p>
+        </div>
+        <h2 id="faq-title" class="faq-title" data-i18n="faq_title">Frequently Asked Questions</h2>
+        <ul class="faq-list">
+          <li>
+            <details class="faq-item reveal reveal--delay-1">
+              <summary data-i18n="faq_q1">Q1. What languages and fields do you cover?</summary>
+              <p class="faq-a" data-i18n="faq_a1">My main pair is English → Japanese (EN→JA). Fields center on marketing, business, and technology — web content, business documents, blog and ad copy, and more. Transcription and AI evaluation work with Japanese-language material.</p>
+            </details>
+          </li>
+          <li>
+            <details class="faq-item reveal reveal--delay-1">
+              <summary data-i18n="faq_q2">Q2. What are your rates?</summary>
+              <p class="faq-a" data-i18n="faq_a2">On Upwork I work at $20/hr (as of November 2026, per my public profile). For project-based work, I will provide an estimate after confirming the scope of work. Start with the inquiry form above and tell me about your project.</p>
+            </details>
+          </li>
+          <li>
+            <details class="faq-item reveal reveal--delay-2">
+              <summary data-i18n="faq_q3">Q3. How are deadlines decided?</summary>
+              <p class="faq-a" data-i18n="faq_a3">I promise a deadline only after going through the material (manuscript or audio) once. For transcription, my estimates include time for re-listening and double-checking, which helps avoid "promised but late." If you are in a hurry, please say so at the start.</p>
+            </details>
+          </li>
+          <li>
+            <details class="faq-item reveal reveal--delay-2">
+              <summary data-i18n="faq_q4">Q4. Can I see samples or your CV?</summary>
+              <p class="faq-a" data-i18n="faq_a4">Yes — available on request. Some work cannot be shown publicly due to confidentiality, so I will prepare samples close to your project's content. Select "Samples / CV request" in the inquiry form above.</p>
+            </details>
+          </li>
+          <li>
+            <details class="faq-item reveal reveal--delay-3">
+              <summary data-i18n="faq_q5">Q5. Why aren't NDA project names shown?</summary>
+              <p class="faq-a" data-i18n="faq_a5">To honor confidentiality obligations, titles and client names are withheld, and work is presented by role and scope. This is standard practice for language freelancers' portfolios. Your project will be handled with the same strictness.</p>
+            </details>
+          </li>
+          <li>
+            <details class="faq-item reveal reveal--delay-3">
+              <summary data-i18n="faq_q6">Q6. How do meetings and communication work?</summary>
+              <p class="faq-a" data-i18n="faq_a6">Fully online, as a rule. Day-to-day coordination is text-based, via chat (Slack, etc.) or email. Being based in Okinawa also makes asynchronous work with overseas clients in other time zones easy to sustain.</p>
+            </details>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section contact" id="contact" aria-labelledby="contact-title">
+      <div class="section-column">
+      <div class="section-head reveal">
+        <span class="section-num">04</span>
+        <p class="section-label">contact</p>
+      </div>
+      <div class="contact__intro-panel">
+        <h2 id="contact-title" class="reveal reveal--delay-1" data-i18n="contact_title">Feel free to ask about anything</h2>
+        <p class="contact__lead reveal reveal--delay-2" data-i18n="contact_lead">
+          Fill in the form and send. Inquiries and support requests are welcome.
+        </p>
+      </div>
+      <div class="contact__form-wrap reveal reveal--delay-3">
+        <div class="inquiry-card">
+          <form id="inquiry-form" class="form-grid" novalidate>
+            <div>
+              <label for="project-type" data-i18n="label_type">Project type</label>
+              <select id="project-type" name="project-type" required>
+                <option value="" data-i18n="opt_select">Select…</option>
+                <option value="translation" data-i18n="opt_translation">EN → JA translation / editing</option>
+                <option value="transcript" data-i18n="opt_transcript">AI / transcription review</option>
+                <option value="localization" data-i18n="opt_l10n">Localization / Japanese copy</option>
+                <option value="ai-qa" data-i18n="opt_aiqa">Japanese AI language evaluation</option>
+                <option value="recording" data-i18n="opt_recording">Conversation recording</option>
+                <option value="samples" data-i18n="opt_samples">Samples / CV request</option>
+                <option value="other" data-i18n="opt_other">Other</option>
+              </select>
+            </div>
+            <div>
+              <label for="deadline" data-i18n="label_deadline">Deadline</label>
+              <select id="deadline" name="deadline">
+                <option value="" data-i18n="opt_select">Select…</option>
+                <option value="asap" data-i18n="opt_dead_asap">Within a few days</option>
+                <option value="1w" data-i18n="opt_dead_1w">Within 1 week</option>
+                <option value="2-4w" data-i18n="opt_dead_2_4w">2–4 weeks</option>
+                <option value="flex" data-i18n="opt_dead_flex">Flexible / not sure yet</option>
+              </select>
+            </div>
+            <div>
+              <label for="message" data-i18n="label_message">Additional notes (optional)</label>
+              <textarea id="message" name="message" data-i18n-placeholder="ph_message"></textarea>
+            </div>
+            <input type="checkbox" name="botcheck" class="visually-hidden" tabindex="-1" autocomplete="off" aria-hidden="true" />
+            <div class="form-actions form-actions--submit">
+              <button type="submit" class="btn btn--primary" id="inquiry-submit" data-i18n="btn_send">Send message</button>
+            </div>
+          </form>
+          <p class="form-status" id="form-status" role="status" aria-live="polite" hidden></p>
+          <div class="contact-channels" aria-label="Other contact">
+            <div class="contact-email-slot">
+              <label for="contact-email-display" data-i18n="label_email">Email</label>
+              <input
+                type="email"
+                id="contact-email-display"
+                value="rie.kinjyou@example.com"
+                disabled
+                autocomplete="email"
+                data-i18n-placeholder="ph_email"
+              />
+            </div>
+            <div class="form-actions form-actions--channels">
+              <a class="btn btn--outline btn--social btn--linkedin" id="linkedin-link" href="#" target="_blank" rel="noopener noreferrer">
+                <svg class="btn__icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <rect class="linkedin-icon__tile" width="24" height="24" rx="4" />
+                  <path class="linkedin-icon__mark" d="M7.119 9.462h2.865v1.23h.04a3.13 3.13 0 0 1 2.826-1.552c3.018 0 3.574 1.988 3.574 4.573v5.294H13.44v-4.699c0-1.119-.021-2.558-1.566-2.558-1.574 0-1.816 1.23-1.816 2.499v4.758H7.119V9.462zm-3.564 0h2.962v9.347H3.555V9.462zM5.336 4.225c-.966 0-1.744.778-1.744 1.744s.778 1.744 1.744 1.744 1.744-.778 1.744-1.744-.778-1.744-1.744-1.744z" />
+                </svg>
+                <span data-i18n="btn_linkedin">LinkedIn</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="finally-wrap">
+        <span class="finally-mark" data-i18n="footer_mark">with thanks</span>
+        <p class="finally" data-i18n="footer_finally">Thank you for visiting—hope this page left a clear picture of how we could work together.</p>
+      </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p class="reveal" data-i18n="footer_copy">Rie Kinjyou · Rieno Works · Japan</p>
+  </footer>
+  </div><!-- #site-scroll -->
+
+  <script>
+  /* Public contact links only (no form secrets in the page). Form posts to /api/contact. */
+    const CONTACT = {
+      email: "rie.kinjyou@example.com",
+      linkedin: "",
+      upwork: ""
+    };
+
+    if ("scrollRestoration" in history) {
+      history.scrollRestoration = "manual";
+    }
+    try {
+      window.scrollTo(0, 0);
+    } catch (_) {}
+
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const LANG_KEY = "rie-portfolio-lang-v2";
+    const MARQUEE_QUOTES = [
+      { ja: "吾輩は猫である。名前はまだない。", en: "I am a cat. As yet, I have no name.", whoJa: "夏目漱石", whoEn: "Natsume Sōseki" },
+      { ja: "智に働けば角が立つ", en: "When the mind works too keenly, its edges show.", whoJa: "夏目漱石", whoEn: "Natsume Sōseki" },
+      {
+        ja: "雨ニモマケズ、風ニモマケズ、雪ニモ、夏ノ暑サニモマケヌ、丈夫ナカラダヲモチ、ホソイホソイコシヲワレニワクルイクサトソナヘ",
+        en: "Unbowed by rain, unbowed by wind, unbowed by snow or summer heat—with a strong body and slender hips, never grumbling, a quiet servant of the Lord.",
+        whoJa: "宮沢賢治",
+        whoEn: "Kenji Miyazawa"
+      },
+      { ja: "世界ぜんたいが幸福にならないうちは個人の幸福はありえない", en: "No one can be truly happy until the whole world is happy.", whoJa: "宮沢賢治", whoEn: "Kenji Miyazawa" },
+      { ja: "雪は消へて世は同じ色", en: "When the snow melts, the world is one color again.", whoJa: "宮沢賢治", whoEn: "Kenji Miyazawa" },
+      { ja: "天は人の上に人を造らず人の下に人を造らず", en: "Heaven makes no one above another, nor anyone below.", whoJa: "福沢諭吉", whoEn: "Yukichi Fukuzawa" },
+      { ja: "やせたる月よ", en: "O slender moon.", whoJa: "与謝野晶子", whoEn: "Akiko Yosano" },
+      { ja: "君死にたまふことなかれ", en: "You must not die.", whoJa: "与謝野晶子", whoEn: "Akiko Yosano" },
+      { ja: "感情は固いよりも石で、情は流れるよりも水である。", en: "Feeling is stone before it hardens; love is water, always moving.", whoJa: "石川啄木", whoEn: "Takuboku Ishikawa" },
+      { ja: "青く消え行く微火", en: "A blue glow, fading away.", whoJa: "正岡子規", whoEn: "Shiki Masaoka" },
+      { ja: "春はあけぼの。やうやう白くなりゆく山ぎわ、すこしあかりて、紫だちたる雲のほそくたなびきたる。", en: "In spring, the dawn—pale light along the ridges, a thread of purple cloud trailing in the sky.", whoJa: "清少納言", whoEn: "Sei Shōnagon" },
+      { ja: "秋は夕暮れ。夕日のさして、山の端いと近くなりたるに、烏のかえりて、三つ二つなど、飛びいそぐさま、あはれなり。", en: "In autumn, the evening—sun low and near the mountains, crows hurrying home, two or three at a time, somehow moving.", whoJa: "清少納言", whoEn: "Sei Shōnagon" },
+      { ja: "夏は夜。月の頃はさもなれ、宵などやって、蛍の多く飛び交ふも、おかし。", en: "In summer, the night—under the moon, and on certain evenings, fireflies crossing and recrossing, lovely.", whoJa: "清少納言", whoEn: "Sei Shōnagon" },
+      { ja: "冬はつとめて。雪の降りたるは、言い出したるなり。", en: "In winter, the early hours—when snow begins to fall, you feel you ought to say something.", whoJa: "清少納言", whoEn: "Sei Shōnagon" },
+      { ja: "中門を出て少しすると、両側にはいよいよ賑やかな格子があり、上通り・下通りの灯が、夜の空気ににじむ。", en: "Just past the inner gate, shopfronts grow lively on either side—the lights of the upper and lower streets blur into the night air.", whoJa: "樋口一葉『たけくらべ』", whoEn: "Ichiyō Higuchi, Takekurabe" },
+      { ja: "山は格が違う", en: "Mountains have a dignity all their own.", whoJa: "森鴎外", whoEn: "Ōgai Mori" },
+      { ja: "至誠通天", en: "Sincerity reaches heaven.", whoJa: "吉田松陰", whoEn: "Shōin Yoshida" },
+      { ja: "人は城、人は石垣", en: "One person is a castle; one person is a wall.", whoJa: "西郷隆盛", whoEn: "Takamori Saigō" }
+    ];
+
+    function formatMarqueeLine(entry, lang) {
+      const isJa = lang === "ja";
+      const text = isJa ? entry.ja : entry.en;
+      const who = isJa ? entry.whoJa : entry.whoEn;
+      return "“" + text + "” — " + who;
+    }
+
+    const I18N = {
+      en: {
+        intro_catch_main: "From Okinawa to the world.",
+        intro_catch_sub: "沖縄から、世界へ。",
+        intro_hello: "hello",
+        intro_tag: "Japanese localization",
+        intro_verse: "A soft light for every word.",
+        nav_about: "About",
+        nav_work: "Work",
+        nav_faq: "QA",
+        nav_contact: "Contact",
+        person_name: "Rie Kinjyou",
+        brand_name: "RienoWorks",
+        badge_1: "Upwork Rising Talent",
+        badge_2: "Native Japanese",
+        badge_3: "Living in Japan",
+        hero_role: "Japanese Localization Specialist",
+        hero_tagline: "Japanese that reads naturally for product UI, training, and AI workflows.",
+        hero_note: "I help teams polish machine-rough Japanese before it reaches users: translation, transcript QA, and guideline-based language checks. Async-first, scope confirmed up front.",
+        hero_cta: "Discuss your project",
+        hero_scroll: "scroll",
+        about_title: "Japanese quality you can hand off with confidence",
+        about_body: "<p>I am a native Japanese freelancer based in <strong>Okinawa, Japan</strong>, running <strong>Rieno Works</strong> since 9 September 2026.</p><p>On Upwork: <strong>Japanese Language Specialist | Translation &amp; AI</strong> (Rising Talent).</p><p>Core offers — <strong>AI evaluation and improvement</strong>, <strong>Japanese localization</strong> (translation, transcript review, copy for sites and landing pages).</p><p><strong>Background</strong><br>Information business at college; Japanese manual production at Data Cube Co., Ltd. (2007–2008).</p><p>Digital Growth Academia remote internship (Apr–Oct 2026): transcription, AI transcript fixes to guidelines, document formatting, Slack coordination.</p><p><strong>Strengths</strong><br>EN→JA translation and copy without “translationese.”<br>AI transcript review.<br>Guided voice and conversation recording.<br>Careful data entry and document work.</p><p>For Japanese AI outputs I check clarity and whether steps were followed.</p><p><strong>Systems Administrator Examination</strong> (Japan, 2007).</p><p><strong>How I work</strong><br>Remote from Okinawa.<br>Confirm scope, deadline, and requirements before quoting.<br>I ask when anything is unclear; I do not claim skills I have not practiced.</p><p>Building toward <strong>AI Language Specialist</strong> work centered on Japanese quality.</p>",
+        cred_edu_label: "Education",
+        cred_edu: "International College of Electronic Business — Information Business (graduated March 2008)",
+        cred_cert_label: "Selected credentials",
+        cred_cert: "Systems Administrator Examination (Japan, 2007); MOS Word & Excel Expert, MOS Access; Kanji Kentei Level 2; Word Processor Level 1 (Japan); English proficiency test Level 2 (Japan)",
+        skills_label: "Skills & services",
+        pill_1: "EN → JA translation & Japanese copywriting",
+        pill_2: "Japanese localization (UI, LP, web, product copy)",
+        pill_3: "AI evaluation & transcription review",
+        pill_4: "Voice & conversation recording (guided projects)",
+        pill_5: "Business document formatting & data entry",
+        case_challenge: "Challenge",
+        case_approach: "Approach",
+        case_outcome: "Outcome",
+        case1_meta: "Digital Growth Academia · Remote internship · 2026",
+        case1_title: "AI transcription & training materials",
+        case1_challenge: "Video and audio for an IT training program needed accurate Japanese text; raw AI transcripts contained errors and inconsistencies.",
+        case1_approach: "Delivered time-bound transcription work, reviewed AI-generated text against guidelines, adjusted PowerPoint materials, and coordinated questions via Slack and the program’s delivery tools.",
+        case1_outcome: "Provided corrected Japanese text and formatted materials suitable for training use, with issues caught before learners saw them.",
+        case2_meta: "Data Cube Co., Ltd. · 2007–2008",
+        case2_title: "Japanese product documentation",
+        case2_challenge: "Technical products required clear Japanese manuals and supporting documentation.",
+        case2_approach: "Supported Japanese manual production workflows—structuring explanations, maintaining consistency, and meeting documentation standards.",
+        case2_outcome: "Built a foundation in long-form Japanese technical writing that still informs how I approach localization and review today.",
+        case3_meta: "Municipal digital program · Selected participant",
+        case3_title: "Town PR video & slide presentation",
+        case3_challenge: "A town needed an accessible way to share local appeal within a digital learning cohort.",
+        case3_approach: "After advancing through a selective application process (90+ applicants, 20 seats), edited the PR video in Filmora and presented the town’s story with slide decks built in Canva.",
+        case3_outcome: "Delivered a finished video and slide presentation that communicated the town’s story to program stakeholders and peers.",
+        case4_meta: "Freelance · Japanese conversation recording · 2025–2026",
+        case4_title: "Paired & group talk recording",
+        case4_challenge: "Clients needed natural Japanese conversation audio that followed strict recording guidelines; sessions had to be set up correctly before going live.",
+        case4_approach: "Completed trial runs and environment checks (apps, audio, screenshots as requested), coordinated with partners on the client platform—including paired calls and a group talk recording cohort—and followed each project’s steps for signing and delivery.",
+        case4_outcome: "Finished the assigned call volume within the project cap (about 20 calls, up to five hours total) and received payment after delivery.",
+        faq_label: "QA",
+        faq_title: "Frequently Asked Questions",
+        faq_q1: "Q1. What languages and fields do you cover?",
+        faq_a1: "My main pair is English → Japanese (EN→JA). Fields center on marketing, business, and technology — web content, business documents, blog and ad copy, and more. Transcription and AI evaluation work with Japanese-language material.",
+        faq_q2: "Q2. What are your rates?",
+        faq_a2: "On Upwork I work at $20/hr (as of November 2026, per my public profile). For project-based work, I will provide an estimate after confirming the scope of work. Start with the inquiry form above and tell me about your project.",
+        faq_q3: "Q3. How are deadlines decided?",
+        faq_a3: "I promise a deadline only after going through the material (manuscript or audio) once. For transcription, my estimates include time for re-listening and double-checking, which helps avoid \"promised but late.\" If you are in a hurry, please say so at the start.",
+        faq_q4: "Q4. Can I see samples or your CV?",
+        faq_a4: "Yes — available on request. Some work cannot be shown publicly due to confidentiality, so I will prepare samples close to your project's content. Select \"Samples / CV request\" in the inquiry form above.",
+        faq_q5: "Q5. Why aren't NDA project names shown?",
+        faq_a5: "To honor confidentiality obligations, titles and client names are withheld, and work is presented by role and scope. This is standard practice for language freelancers' portfolios. Your project will be handled with the same strictness.",
+        faq_q6: "Q6. How do meetings and communication work?",
+        faq_a6: "Fully online, as a rule. Day-to-day coordination is text-based, via chat (Slack, etc.) or email. Being based in Okinawa also makes asynchronous work with overseas clients in other time zones easy to sustain.",
+        contact_title: "Feel free to ask about anything",
+        contact_lead: "Fill in the form and send. Inquiries and support requests are welcome.",
+        label_type: "Project type",
+        label_deadline: "Deadline",
+        label_message: "Additional notes (optional)",
+        label_email: "Email",
+        ph_email: "rie.kinjyou@example.com",
+        email_sample_note: "Sample only—set CONTACT.email when your address is ready.",
+        opt_select: "Select…",
+        opt_translation: "EN → JA translation / editing",
+        opt_transcript: "AI / transcription review",
+        opt_l10n: "Localization / Japanese copy",
+        opt_aiqa: "Japanese AI language evaluation",
+        opt_recording: "Voice / conversation recording",
+        opt_samples: "Samples / CV request",
+        opt_other: "Other",
+        opt_dead_asap: "Within a few days",
+        opt_dead_1w: "Within 1 week",
+        opt_dead_2_4w: "2–4 weeks",
+        opt_dead_flex: "Flexible / not sure yet",
+        ph_message: "Optional—volume, tone, format, or other context",
+        btn_send: "Send message",
+        btn_sending: "Sending…",
+        form_success: "Sent—thank you. I will reply from my inbox when I can.",
+        err_form: "The inquiry form is temporarily unavailable. Please try again later.",
+        err_send: "Could not send. Please try again, or contact me on LinkedIn / Upwork.",
+        contact_hint: "You can also reach me on Upwork (Japanese Language Specialist | Translation & AI, Rising Talent) or LinkedIn.",
+        btn_linkedin: "LinkedIn",
+        btn_upwork: "Upwork",
+        intro_skip: "Skip intro",
+        footer_mark: "with thanks",
+        footer_finally: "Thank you for reading\nall the way through.\n\nIf a sense of working together\nhas begun to form, I would be glad.",
+        footer_copy: "Rie Kinjyou · Rieno Works · Japan",
+        mail_subject: "Project inquiry — Rie Kinjyou / Rieno Works",
+        mail_body_intro: "Hello Rie,\n\n",
+        mail_f_type: "Project type",
+        mail_f_dead: "Deadline",
+        mail_f_notes: "Notes",
+      },
+      ja: {
+        intro_catch_main: "沖縄から、世界へ。",
+        intro_catch_sub: "From Okinawa to the world.",
+        intro_hello: "はじめまして",
+        intro_tag: "日本語ローカライズ",
+        intro_verse: "言葉にそっと、灯りを。",
+        nav_about: "自己紹介",
+        nav_work: "実績",
+        nav_faq: "QA",
+        nav_contact: "お問い合わせ",
+        person_name: "金城利枝",
+        brand_name: "リエノワークス",
+        badge_1: "Upwork Rising Talent",
+        badge_2: "日本語ネイティブ",
+        badge_3: "日本在住",
+        hero_role: "日英翻訳・ローカライズ／AI言語",
+        hero_tagline: "プロダクトUI・研修・AIワークフロー向けに、自然な日本語へ。",
+        hero_note: "ユーザーに届く前の、機械翻訳っぽい日本語を整えます。翻訳・文字起こし校正・ガイドラインに沿った言語チェック。非同期前提で、見積の前に範囲を確認します。",
+        hero_cta: "仕事の相談をする",
+        hero_scroll: "スクロール",
+        about_title: "安心して任せられる日本語品質",
+        about_body: "<p>沖縄県を拠点に、2026年9月9日より <strong>リエノワークス</strong> として活動しています。</p><p>Upwork：<strong>Japanese Language Specialist | Translation &amp; AI</strong>（Rising Talent）</p><p>主力は <strong>AI評価・改善</strong> と <strong>日本語ローカライズ</strong>（翻訳・文字起こし校正・LPやサイトの日本語化）。</p><p><strong>経歴</strong><br>情報ビジネス科卒業後、データキューブ株式会社（2007–2008）で日本語マニュアル制作。</p><p>2026年4〜10月：ディジタルグロースアカデミアのリモートインターン（文字起こし、AI文字起こしのガイドライン修正、資料整形、Slack連絡）。</p><p><strong>強み</strong><br>直訳調を避ける英日翻訳・校正・日本語コピー。<br>AI文字起こしのレビュー。<br>音声・会話録音（ガイド付き案件）。<br>丁寧なデータ入力・文書作業。</p><p>AI出力は「読みやすさ」と「手順どおりか」の両方を確認します。</p><p><strong>初級システムアドミニストレータ</strong>（2007年4月）。</p><p><strong>進め方</strong><br>在宅リモートで対応。<br>見積前に成果物・期限・要件を確認。<br>曖昧な点は質問し、経験のない肩書きは使いません。</p><p>日本語品質評価を軸に <strong>AI Language Specialist</strong> へ進んでいます。</p>",
+        cred_edu_label: "学歴",
+        cred_edu: "国際電子ビジネス専門学校 情報ビジネス科（2008年3月卒業）",
+        cred_cert_label: "主な資格",
+        cred_cert: "初級システムアドミニストレータ（2007年4月合格）、MOS Word／Excel Expert、MOS Access、漢字検定2級、ワープロ検定1級、英語検定2級 など",
+        skills_label: "スキル・対応領域",
+        pill_1: "英日翻訳・日本語コピーライティング",
+        pill_2: "ローカライズ（UI・LP・Web・商品文案）",
+        pill_3: "AI評価・文字起こし校正",
+        pill_4: "音声録音・会話録音（ガイド付き案件）",
+        pill_5: "ビジネス文書の整形・データ入力",
+        case_challenge: "課題",
+        case_approach: "行動",
+        case_outcome: "結果",
+        case1_meta: "Digital Growth Academia · リモートインターン · 2026",
+        case1_title: "AI文字起こしと研修資料",
+        case1_challenge: "IT研修の音声・動画に正確な日本語テキストが必要でしたが、AI文字起こしには誤りや表記ゆれがありました。",
+        case1_approach: "期限内で文字起こしを進め、ガイドラインに沿ってAI生成文を確認・修正し、PowerPointの体裁を整え、Slack・納品ツールでやり取りしました。",
+        case1_outcome: "研修で使える日本語テキストと整形済み資料を提出し、受講前に問題を拾えました。",
+        case2_meta: "データキューブ株式会社 · 2007–2008",
+        case2_title: "日本語プロダクトドキュメント",
+        case2_challenge: "技術製品向けに、分かりやすい日本語マニュアルと付随資料が必要でした。",
+        case2_approach: "マニュアル制作の流れを支援し、説明の構成・用語統一・ドキュメント基準への適合を意識して進めました。",
+        case2_outcome: "長文の日本語技術文書の基礎ができ、今のローカライズ・レビューの土台になっています。",
+        case3_meta: "自治体デジタル講座 · 選考通過",
+        case3_title: "地域PR（動画・スライド発表）",
+        case3_challenge: "町の魅力を、デジタル学習の枠組みの中で分かりやすく伝える必要がありました。",
+        case3_approach: "応募90名超・20名枠の選考を通過したうえで、PR動画をFilmoraで調整・編集し、Canvaのスライドで発表しました。",
+        case3_outcome: "動画とスライドで町のストーリーを発表し、関係者・受講者に届けました。",
+        case4_meta: "フリーランス · 日本語会話録音 · 2025–2026",
+        case4_title: "ペア・グループトーク録音",
+        case4_challenge: "ガイドラインに沿った自然な日本語会話音が必要で、本番前の環境設定と段取り確認が不可欠でした。",
+        case4_approach: "お試し録音とアプリ・音声・スクショの事前準備を行い、音質重視の案件ではコンデンサーマイクで収録し、ペア・グループ録音に参加して署名フローを案件ごとに確認しました。",
+        case4_outcome: "上限内（約20回・合計5時間）まで録音を完了し、納品後に報酬を受け取りました。",
+        faq_label: "QA",
+        faq_title: "よくある質問",
+        faq_q1: "Q1. 対応言語・分野は？",
+        faq_a1: "主軸は英日（EN→JA）です。分野はマーケティング・ビジネス・テクノロジー中心で、Webコンテンツ、ビジネス文書、ブログや広告コピーなど。文字起こし・AI評価は日本語素材が対象です。",
+        faq_q2: "Q2. 料金は？",
+        faq_a2: "Upworkでは時給$20（2026年11月時点・公開プロフィール準拠）。プロジェクト単位は範囲確認後に見積します。まずは上のお問い合わせフォームから案件内容をお知らせください。",
+        faq_q3: "Q3. 納期はどう決まりますか？",
+        faq_a3: "原稿や音声を一度通したうえで納期をお約束します。文字起こしでは聞き直し・再確認の時間も含めて見積るため、「約束したのに遅れる」を避けやすくしています。お急ぎの場合は最初にお知らせください。",
+        faq_q4: "Q4. サンプルや履歴書は見られますか？",
+        faq_a4: "はい、ご要望に応じてお渡しできます。守秘のため公開できない案件もあるため、近い内容のサンプルを用意します。上のお問い合わせフォームで「サンプル／履歴書の請求」を選んでください。",
+        faq_q5: "Q5. なぜNDA案件の名前が出ないのですか？",
+        faq_a5: "守秘義務を守るため、案件名・クライアント名は伏せ、役割と範囲で示しています。言語系フリーランスのポートフォリオでは一般的な扱いです。ご依頼も同じ厳しさで対応します。",
+        faq_q6: "Q6. 打ち合わせ・連絡はどうしますか？",
+        faq_a6: "原則オンラインです。日々のやり取りはチャット（Slack など）やメールなどのテキスト中心。沖縄拠点なので、海外クライアントとの時差のある非同期も続けやすいです。",
+        contact_title: "何でも気軽にご相談ください",
+        contact_lead: "下の項目を選んで送信してください。お問い合わせ・サポートも歓迎です。",
+        contact_hint: "Upwork（Japanese Language Specialist | Translation & AI · Rising Talent）や LinkedIn からもご連絡いただけます。",
+        label_email: "メール",
+        ph_email: "rie.kinjyou@example.com",
+        email_sample_note: "表示はサンプルです。住所が決まったら CONTACT.email に差し替えてください。",
+        btn_linkedin: "LinkedIn",
+        btn_upwork: "Upwork",
+        label_type: "依頼の種類",
+        label_deadline: "期限",
+        label_message: "追記（任意）",
+        opt_select: "選択してください",
+        opt_translation: "英日翻訳・編集",
+        opt_transcript: "AI・文字起こしの校正",
+        opt_l10n: "ローカライズ・日本語コピー",
+        opt_aiqa: "AIの日本語評価",
+        opt_recording: "音声録音・会話録音",
+        opt_samples: "サンプル／履歴書の請求",
+        opt_other: "その他",
+        opt_dead_asap: "数日以内",
+        opt_dead_1w: "1週間以内",
+        opt_dead_2_4w: "2〜4週間",
+        opt_dead_flex: "未定・相談したい",
+        ph_message: "任意—分量、トーン、納品形式、補足など",
+        btn_send: "送信する",
+        btn_sending: "送信中…",
+        form_success: "送信しました。ありがとうございます。メールを確認のうえ、可能なときに返信します。",
+        err_form: "お問い合わせフォームは一時的に利用できません。しばらくしてから再度お試しください。",
+        err_send: "送信できませんでした。しばらくして再試行するか、LinkedIn／Upwork からご連絡ください。",
+        mail_subject: "お仕事のご相談 — 金城利枝（リエノワークス）",
+        mail_body_intro: "金城利枝さん、こんにちは。\n\n",
+        mail_f_type: "依頼の種類",
+        mail_f_dead: "期限",
+        mail_f_notes: "追記",
+        intro_skip: "イントロをスキップ",
+        footer_mark: "ありがとう",
+        footer_finally: "最後までご覧いただき、\nありがとうございます。\n\n一緒に進められるイメージが\n湧いていれば嬉しいです。",
+        footer_copy: "金城利枝 · リエノワークス · 日本",
+      }
+    };
+
+    function readInitialLang() {
+      try {
+        const q = window.location.search || "";
+        const m = /(?:\?|&)lang=(en|ja)\b/i.exec(q);
+        if (m) return m[1].toLowerCase();
+      } catch (_) {}
+      try {
+        localStorage.removeItem("rie-portfolio-lang");
+        const stored = localStorage.getItem(LANG_KEY);
+        if (stored === "en" || stored === "ja") return stored;
+      } catch (_) {}
+      /* 初回は常に EN（html lang や旧記憶に引きずられない） */
+      return "en";
+    }
+    let currentLang = readInitialLang();
+
+    const MARQUEE_PX_PER_SEC = 36;
+
+    function marqueeAuthorKey(line) {
+      const sep = line.lastIndexOf(" — ");
+      return sep >= 0 ? line.slice(sep + 3).trim() : line;
+    }
+
+    function shuffleMarqueeQuotes(items) {
+      const list = items.slice();
+      for (let i = list.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [list[i], list[j]] = [list[j], list[i]];
+      }
+      for (let pass = 0; pass < 12; pass++) {
+        let moved = false;
+        for (let i = 1; i < list.length; i++) {
+          if (marqueeAuthorKey(list[i]) === marqueeAuthorKey(list[i - 1])) {
+            for (let j = i + 1; j < list.length; j++) {
+              if (
+                marqueeAuthorKey(list[j]) !== marqueeAuthorKey(list[i - 1]) &&
+                (j === list.length - 1 || marqueeAuthorKey(list[j]) !== marqueeAuthorKey(list[i + 1] || ""))
+              ) {
+                [list[i], list[j]] = [list[j], list[i]];
+                moved = true;
+                break;
+              }
+            }
+          }
+        }
+        if (!moved) break;
+      }
+      return list;
+    }
+
+    const marqueeTick = {
+      node: null,
+      x: 0,
+      half: 0,
+      timer: 0
+    };
+
+    function marqueeTrackHalf(wrap) {
+      const track = wrap?.querySelector(".marquee__track");
+      if (!track) return 0;
+      return Math.max(track.scrollWidth, track.getBoundingClientRect().width, 0);
+    }
+
+    function applyMarqueeTransform() {
+      if (!marqueeTick.node) return;
+      const t = "translate3d(" + marqueeTick.x + "px,0,0)";
+      marqueeTick.node.style.webkitTransform = t;
+      marqueeTick.node.style.transform = t;
+    }
+
+    function stopMarqueeLoop() {
+      if (marqueeTick.timer) {
+        window.clearInterval(marqueeTick.timer);
+        marqueeTick.timer = 0;
+      }
+    }
+
+    /* setInterval で必ず流す（CSS / rAF / reduced-motion に依存しない） */
+    function startMarqueeLoop(wrap, forceRestart) {
+      if (!wrap) return;
+      stopMarqueeLoop();
+      marqueeTick.node = wrap;
+      wrap.style.webkitAnimation = "none";
+      wrap.style.animation = "none";
+      const half = marqueeTrackHalf(wrap);
+      marqueeTick.half = half > 2 ? half : Math.max(wrap.scrollWidth / 2, 800);
+      if (forceRestart || !Number.isFinite(marqueeTick.x)) marqueeTick.x = 0;
+      applyMarqueeTransform();
+      const stepPx = Math.max(0.75, MARQUEE_PX_PER_SEC / 30);
+      marqueeTick.timer = window.setInterval(() => {
+        if (!marqueeTick.node) return;
+        marqueeTick.x -= stepPx;
+        if (marqueeTick.half > 0 && marqueeTick.x <= -marqueeTick.half) {
+          marqueeTick.x += marqueeTick.half;
+        }
+        applyMarqueeTransform();
+      }, 33);
+    }
+
+    function refreshMarqueeLoop(wrap) {
+      if (!wrap) return;
+      marqueeTick.half = marqueeTrackHalf(wrap);
+      if (marqueeTick.half < 2) marqueeTick.half = Math.max(wrap.scrollWidth / 2, 800);
+      if (!marqueeTick.timer) startMarqueeLoop(wrap, false);
+    }
+
+    function buildMarquee(lang) {
+      const wrap = document.getElementById("marquee-inner");
+      if (!wrap) return;
+      const items = shuffleMarqueeQuotes(MARQUEE_QUOTES.map((q) => formatMarqueeLine(q, lang)));
+      const spans = items.map((t) => "<span>" + t + "</span>").join("");
+      wrap.innerHTML =
+        '<div class="marquee__track">' + spans + '</div>' +
+        '<div class="marquee__track" aria-hidden="true">' + spans + '</div>';
+      /* イントロ中でも即スタート（裏で動かし、表示時に流れている） */
+      requestAnimationFrame(() => {
+        startMarqueeLoop(wrap, true);
+        window.setTimeout(() => refreshMarqueeLoop(wrap), 400);
+        window.setTimeout(() => refreshMarqueeLoop(wrap), 1200);
+      });
+    }
+
+    const BRAND_ICON_DATA_URI = "data:image/png;base64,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";
+
+    function applyBrandIconSrc(src) {
+      const nodes = [
+        document.getElementById("brand-icon"),
+        document.getElementById("hero-brand-icon")
+      ].filter(Boolean);
+      nodes.forEach((img) => {
+        img.src = src;
+        img.hidden = false;
+      });
+      document.querySelectorAll('link[rel="icon"], link[rel="apple-touch-icon"]').forEach((link) => {
+        link.setAttribute("href", src);
+      });
+    }
+
+    function wireBrandIcon() {
+      const img = document.getElementById("brand-icon");
+      if (!img) return;
+      /* 正本: シーサーRロゴ修正候補3（ASCII: shisa-r-logo.*）。旧 logo-b-4 には落とさない。 */
+      const candidates = [
+        "./shisa-r-logo.png",
+        "./shisa-r-logo.webp",
+        "./シーサーRロゴ修正候補5.png",
+        "./シーサーRロゴ修正候補5.webp",
+        "./シーサーRロゴ修正候補3.png",
+        "./シーサーRロゴ修正候補3.webp"
+      ];
+      let i = 0;
+      const tryNext = () => {
+        if (i >= candidates.length) {
+          applyBrandIconSrc(BRAND_ICON_DATA_URI);
+          return;
+        }
+        const src = candidates[i++];
+        const probe = new Image();
+        probe.onload = () => applyBrandIconSrc(src + (src.indexOf("?") >= 0 ? "&" : "?") + "v=35");
+        probe.onerror = tryNext;
+        probe.src = src + (src.indexOf("?") >= 0 ? "&" : "?") + "v=35";
+      };
+      img.onerror = () => {
+        img.onerror = null;
+        tryNext();
+      };
+      tryNext();
+    }
+
+    function applyLanguage(lang, options) {
+      const opts = { forceI18nHtml: true, skipMarquee: false, ...options };
+      const next = lang === "ja" ? "ja" : "en";
+      const dict = I18N[next] || I18N.en;
+      currentLang = next;
+      document.documentElement.lang = next === "ja" ? "ja" : "en";
+      document.documentElement.setAttribute("translate", "no");
+      document.documentElement.classList.add("notranslate");
+      try {
+        localStorage.setItem(LANG_KEY, next);
+      } catch (_) {}
+
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const key = el.getAttribute("data-i18n");
+        if (key === "footer_copy") return;
+        if (dict[key] != null) el.textContent = dict[key];
+      });
+      document.querySelectorAll("[data-i18n-html]").forEach((el) => {
+        const key = el.getAttribute("data-i18n-html");
+        if (dict[key] == null) return;
+        el.innerHTML = dict[key];
+        el.dataset.i18nHtmlLang = next;
+      });
+      document.querySelectorAll("[data-i18n-placeholder]").forEach((el) => {
+        const key = el.getAttribute("data-i18n-placeholder");
+        if (dict[key] != null) el.placeholder = dict[key];
+      });
+      document.querySelectorAll("option[data-i18n]").forEach((el) => {
+        const key = el.getAttribute("data-i18n");
+        if (dict[key] != null) el.textContent = dict[key];
+      });
+
+      const footerEl = document.querySelector("[data-i18n='footer_copy']");
+      if (footerEl) {
+        const y = new Date().getFullYear();
+        footerEl.textContent = "© " + y + " " + dict.footer_copy;
+      }
+
+      document.getElementById("lang-en")?.classList.toggle("is-active", next === "en");
+      document.getElementById("lang-ja")?.classList.toggle("is-active", next === "ja");
+      document.getElementById("lang-en")?.setAttribute("aria-pressed", next === "en" ? "true" : "false");
+      document.getElementById("lang-ja")?.setAttribute("aria-pressed", next === "ja" ? "true" : "false");
+      try {
+        document.title =
+          next === "ja"
+            ? "金城利枝 | リエノワークス"
+            : "Rie Kinjyou | Rieno Works";
+      } catch (_) {}
+      if (!opts.skipMarquee) buildMarquee(next);
+      updateContactLinks();
+      return next;
+    }
+
+    window.setPortfolioLang = function setPortfolioLang(lang) {
+      try {
+        return applyLanguage(lang, { forceI18nHtml: true });
+      } catch (err) {
+        console.error(err);
+        return null;
+      }
+    };
+    if (window.__pendingPortfolioLang) {
+      try {
+        applyLanguage(window.__pendingPortfolioLang, { forceI18nHtml: true, skipMarquee: true });
+      } catch (_) {}
+      window.__pendingPortfolioLang = null;
+    }
+
+    function isConfiguredUrl(url) {
+      return url && !/replace-with/i.test(url);
+    }
+
+    function updateContactLinks() {
+      const linkedInBtn = document.getElementById("linkedin-link");
+      const emailDisplay = document.getElementById("contact-email-display");
+      const dict = I18N[currentLang] || I18N.en;
+
+      if (emailDisplay && CONTACT.email) {
+        emailDisplay.value = CONTACT.email;
+        emailDisplay.placeholder = dict.ph_email || CONTACT.email;
+      }
+
+      if (linkedInBtn) {
+        if (isConfiguredUrl(CONTACT.linkedin)) {
+          linkedInBtn.href = CONTACT.linkedin;
+          linkedInBtn.removeAttribute("aria-disabled");
+          linkedInBtn.style.pointerEvents = "";
+          linkedInBtn.title = "";
+        } else {
+          linkedInBtn.href = "#contact";
+          linkedInBtn.title = "Set CONTACT.linkedin in index.html";
+        }
+      }
+    }
+
+    function selectLabel(id) {
+      const el = document.getElementById(id);
+      if (!el || el.selectedIndex < 0) return "—";
+      return el.options[el.selectedIndex].text || "—";
+    }
+
+    function setFormStatus(text, ok) {
+      const el = document.getElementById("form-status");
+      if (!el) return;
+      el.textContent = text;
+      el.classList.remove("form-status--ok", "form-status--err", "is-visible");
+      el.classList.add(ok ? "form-status--ok" : "form-status--err", "is-visible");
+      el.hidden = false;
+    }
+
+    (function initInquiryForm() {
+      const form = document.getElementById("inquiry-form");
+      const submitBtn = document.getElementById("inquiry-submit");
+      if (!form) return;
+      form.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const dict = I18N[currentLang] || I18N.en;
+        const notes = document.getElementById("message").value.trim();
+        const honeypot = form.querySelector('input[name="botcheck"]');
+        const prevLabel = submitBtn?.textContent;
+        if (submitBtn) {
+          submitBtn.disabled = true;
+          submitBtn.textContent = dict.btn_sending;
+        }
+        try {
+          const res = await fetch("/api/contact", {
+            method: "POST",
+            headers: { "Content-Type": "application/json", Accept: "application/json" },
+            body: JSON.stringify({
+              projectType: selectLabel("project-type"),
+              deadline: selectLabel("deadline"),
+              notes: notes || "—",
+              lang: currentLang,
+              subject: dict.mail_subject,
+              botcheck: !!(honeypot && honeypot.checked)
+            })
+          });
+          let data = {};
+          try {
+            data = await res.json();
+          } catch (_) {}
+          if (res.status === 503 || data.code === "not_configured") {
+            setFormStatus(dict.err_form, false);
+            return;
+          }
+          if (res.ok && data.success) {
+            setFormStatus(dict.form_success, true);
+            form.reset();
+          } else {
+            setFormStatus(dict.err_send, false);
+          }
+        } catch {
+          setFormStatus(dict.err_send, false);
+        } finally {
+          if (submitBtn) {
+            submitBtn.disabled = false;
+            submitBtn.textContent = prevLabel || dict.btn_send;
+          }
+        }
+      });
+    })();
+
+    function revealHero() {
+      const heroItems = document.querySelectorAll(".hero .reveal");
+      const instant = prefersCoarseMobile() || reducedMotion || shouldSkipIntro();
+      heroItems.forEach((el, i) => {
+        if (instant) {
+          el.classList.add("is-visible");
+        } else {
+          setTimeout(() => el.classList.add("is-visible"), 120 + i * 110);
+        }
+      });
+    }
+
+    function setupScrollReveal() {
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("is-visible");
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        { root: null, rootMargin: "0px 0px -4% 0px", threshold: 0.08 }
+      );
+
+      const revealTargets = new Set();
+      document.querySelectorAll(".section:not(.hero) .reveal, .case, footer .reveal").forEach((el) => {
+        if (revealTargets.has(el)) return;
+        revealTargets.add(el);
+        observer.observe(el);
+      });
+    }
+
+    const INTRO_VERSE_TEXT_JA = "言葉にそっと、灯りを。";
+    const INTRO_VERSE_TEXT_EN = "A soft light for every word.";
+    const INTRO_RUN_MS = 7050;
+    const INTRO_RUN_MS_REDUCED = 5000;
+    const INTRO_RUN_MS_MOBILE = 4050;
+    const INTRO_GLOBAL_KEY = "__RIE_PORTFOLIO_INTRO_STATE__";
+    const introPlayback = { closing: false, fallbackTimer: 0, scrollLockY: 0, useBodyFixedScroll: true };
+    let pendingHashAfterIntro = "";
+
+    function prefersCoarseMobile() {
+      return window.matchMedia("(max-width: 768px)").matches;
+    }
+
+    function shouldUseBodyFixedScrollLock() {
+      return window.matchMedia("(min-width: 769px) and (hover: hover)").matches;
+    }
+
+    function revealAllSections() {
+      revealHero();
+      setupScrollReveal();
+    }
+
+    function scheduleHeroFrameReveal() {
+      if (reducedMotion || shouldSkipIntro()) {
+        document.body.classList.add("hero-frame-in");
+        return;
+      }
+      /* 背景のふわっと出現のあとにヒーロー枠を続ける */
+      const delay = prefersCoarseMobile() ? 380 : 720;
+      window.requestAnimationFrame(() => {
+        window.setTimeout(() => {
+          document.body.classList.add("hero-frame-in");
+        }, delay);
+      });
+    }
+
+    function getScrollRoot() {
+      return document.scrollingElement || document.documentElement;
+    }
+
+    function forcePageTop() {
+      try {
+        window.scrollTo(0, 0);
+      } catch (_) {}
+      document.documentElement.scrollTop = 0;
+      document.body.scrollTop = 0;
+    }
+
+    function releaseIntroScrollLock() {
+      ensureScrollable();
+      introPlayback.scrollLockY = 0;
+      forcePageTop();
+    }
+
+    function removePageIntro() {
+      const intro = document.getElementById("page-intro");
+      if (!intro) return;
+      intro.style.pointerEvents = "none";
+      intro.style.opacity = "0";
+      intro.style.visibility = "hidden";
+      intro.remove();
+    }
+
+    function forceUnstickIntro() {
+      if (introPlayback.fallbackTimer) {
+        window.clearTimeout(introPlayback.fallbackTimer);
+        introPlayback.fallbackTimer = 0;
+      }
+      removePageIntro();
+      if (!document.body.classList.contains("is-ready")) {
+        openSiteAfterIntro();
+      } else {
+        releaseIntroScrollLock();
+        document.body.classList.add("hero-frame-in");
+      }
+    }
+
+    function syncSiteChromeHeight() {
+      const chrome = document.getElementById("site-chrome");
+      const spacer = document.getElementById("site-chrome-spacer");
+      if (!chrome) return;
+      const h = Math.ceil(chrome.getBoundingClientRect().height);
+      if (!h) return;
+      document.documentElement.style.setProperty("--site-chrome-h", h + "px");
+      if (spacer) spacer.style.height = h + "px";
+    }
+
+    function ensureScrollable() {
+      const root = document.documentElement;
+      const body = document.body;
+      const wrap = document.getElementById("site-scroll");
+      root.classList.remove("intro-scroll-lock");
+      body.classList.remove("intro-active");
+      root.classList.add("is-scroll-ready");
+      /* iOS 向け: overflow-x:hidden を残さず、縦スワイプを許可 */
+      root.style.overflowX = "visible";
+      root.style.overflowY = "scroll";
+      root.style.height = "auto";
+      root.style.position = "";
+      root.style.touchAction = "pan-y pinch-zoom";
+      body.style.position = "static";
+      body.style.inset = "";
+      body.style.top = "";
+      body.style.left = "";
+      body.style.right = "";
+      body.style.bottom = "";
+      body.style.width = "";
+      body.style.height = "auto";
+      body.style.overflow = "visible";
+      body.style.touchAction = "pan-y pinch-zoom";
+      body.style.pointerEvents = "auto";
+      if (wrap) {
+        wrap.style.position = "relative";
+        wrap.style.overflowX = "clip";
+        wrap.style.overflowY = "visible";
+        wrap.style.height = "auto";
+        wrap.style.maxHeight = "none";
+        wrap.style.touchAction = "pan-y pinch-zoom";
+        wrap.style.pointerEvents = "auto";
+        wrap.removeAttribute("tabindex");
+      }
+      if (prefersCoarseMobile()) {
+        root.classList.add("html-mobile-open");
+      }
+      syncSiteChromeHeight();
+    }
+
+    function scrollToSection(selector, behavior) {
+      const target = typeof selector === "string" ? document.querySelector(selector) : selector;
+      if (!target) return;
+      const smooth = behavior || (reducedMotion ? "auto" : "smooth");
+      syncSiteChromeHeight();
+      const chromeH = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--site-chrome-h")) || 88;
+      const pad = 10;
+      const top = Math.max(0, window.pageYOffset + target.getBoundingClientRect().top - chromeH - pad);
+      try {
+        window.scrollTo({ top, behavior: smooth });
+      } catch (_) {
+        window.scrollTo(0, top);
+      }
+    }
+
+    function openSiteAfterIntro() {
+      if (document.body.classList.contains("is-ready")) return;
+      removePageIntro();
+      window[INTRO_GLOBAL_KEY] = "done";
+      document.documentElement.dataset.portfolioIntro = "done";
+      releaseIntroScrollLock();
+      ensureScrollable();
+      document.body.classList.add("is-ready");
+      scheduleHeroFrameReveal();
+      revealAllSections();
+      if (prefersCoarseMobile()) {
+        document.documentElement.classList.add("html-mobile-open");
+      }
+      const pendingHash = pendingHashAfterIntro;
+      pendingHashAfterIntro = "";
+      try {
+        sessionStorage.removeItem("portfolio-pending-hash");
+      } catch (_) {}
+      const skipIntro = shouldSkipIntro();
+      const navigateHash = pendingHash && pendingHash.length > 1;
+      const runAfterOpen = () => {
+        const wrap = document.getElementById("marquee-inner");
+        if (wrap) {
+          startMarqueeLoop(wrap);
+          if (typeof ResizeObserver !== "undefined" && !wrap._marqueeRo) {
+            wrap._marqueeRo = new ResizeObserver(() => refreshMarqueeLoop(wrap));
+            wrap._marqueeRo.observe(wrap);
+          }
+        }
+        if (navigateHash) {
+          scrollToSection(pendingHash, "auto");
+        } else {
+          forcePageTop();
+        }
+      };
+      const startMarquee = () => {
+        buildMarquee(currentLang);
+        requestAnimationFrame(() => {
+          requestAnimationFrame(runAfterOpen);
+        });
+      };
+      if (skipIntro) {
+        forcePageTop();
+        window.setTimeout(startMarquee, 50);
+      } else {
+        requestAnimationFrame(() => {
+          requestAnimationFrame(startMarquee);
+        });
+      }
+    }
+
+    function resetIntroForPlayback(intro) {
+      if (!intro) return;
+      intro.classList.remove("is-running", "page-intro--reduced");
+    }
+
+    function prepareIntroCopy() {
+      const verse = document.getElementById("intro-verse");
+      if (!verse) return;
+      const isJa = currentLang === "ja";
+      const verseText =
+        (I18N[currentLang] && I18N[currentLang].intro_verse) ||
+        (isJa ? INTRO_VERSE_TEXT_JA : INTRO_VERSE_TEXT_EN);
+      verse.lang = isJa ? "ja" : "en";
+      verse.textContent = verseText;
+      verse.setAttribute("aria-label", verseText);
+      const nameEl = document.getElementById("intro-name");
+      if (nameEl && I18N[currentLang] && I18N[currentLang].person_name) {
+        nameEl.textContent = I18N[currentLang].person_name;
+      }
+    }
+
+    function readIntroRunMs(intro) {
+      if (!intro) {
+        return prefersCoarseMobile() ? INTRO_RUN_MS_MOBILE : INTRO_RUN_MS;
+      }
+      const raw = getComputedStyle(intro).getPropertyValue("--intro-run").trim();
+      if (raw) {
+        if (raw.endsWith("ms")) {
+          const ms = parseFloat(raw);
+          if (Number.isFinite(ms) && ms > 0) return Math.round(ms);
+        }
+        const sec = parseFloat(raw);
+        if (Number.isFinite(sec) && sec > 0) return Math.round(sec * 1000);
+      }
+      if (reducedMotion) return INTRO_RUN_MS_REDUCED;
+      return prefersCoarseMobile() ? INTRO_RUN_MS_MOBILE : INTRO_RUN_MS;
+    }
+
+    function finishIntroOverlay(intro) {
+      if (introPlayback.closing) return;
+      introPlayback.closing = true;
+      if (introPlayback.fallbackTimer) {
+        window.clearTimeout(introPlayback.fallbackTimer);
+        introPlayback.fallbackTimer = 0;
+      }
+      if (intro && intro.parentNode) {
+        intro.classList.add("is-exiting");
+        intro.style.pointerEvents = "none";
+        intro.remove();
+      }
+      openSiteAfterIntro();
+    }
+
+    function startIntroTimeline(intro) {
+      const mobile = prefersCoarseMobile();
+      const complete = () => finishIntroOverlay(intro);
+      if (introPlayback.fallbackTimer) window.clearTimeout(introPlayback.fallbackTimer);
+
+      void intro.offsetHeight;
+      requestAnimationFrame(() => {
+        intro.classList.add("is-running");
+        const runMs = readIntroRunMs(intro);
+        const handoff = Math.round(runMs * (mobile ? 0.86 : 0.84));
+        introPlayback.fallbackTimer = window.setTimeout(complete, handoff);
+      });
+    }
+
+    function runPageIntro() {
+      const intro = document.getElementById("page-intro");
+
+      if (!intro) {
+        window[INTRO_GLOBAL_KEY] = "done";
+        document.body.classList.remove("intro-active");
+        if (!document.body.classList.contains("is-ready")) openSiteAfterIntro();
+        return;
+      }
+
+      if (intro.classList.contains("is-running") && window[INTRO_GLOBAL_KEY] === "playing") {
+        return;
+      }
+
+      introPlayback.closing = false;
+      window[INTRO_GLOBAL_KEY] = "playing";
+      document.documentElement.dataset.portfolioIntro = "playing";
+
+      document.body.classList.remove("is-ready", "hero-frame-in");
+      forcePageTop();
+      introPlayback.scrollLockY = 0;
+      introPlayback.useBodyFixedScroll = false;
+      document.documentElement.classList.remove("intro-scroll-lock");
+      document.body.classList.add("intro-active");
+      /* 固定オーバーレイのみ。body position:fixed / intro-scroll-lock は使わない */
+      document.querySelectorAll(".is-visible").forEach((el) => {
+        if (el.closest("#page-intro")) return;
+        el.classList.remove("is-visible");
+      });
+
+      try {
+        localStorage.removeItem("rie-portfolio-intro-v4");
+      } catch (_) {}
+
+      resetIntroForPlayback(intro);
+      prepareIntroCopy();
+      if (reducedMotion || prefersCoarseMobile()) intro.classList.add("page-intro--reduced");
+      startIntroTimeline(intro);
+    }
+
+    function isIntroPageReady() {
+      if (document.prerendering) return false;
+      return document.visibilityState === "visible";
+    }
+
+    function stashHashForAfterIntro() {
+      pendingHashAfterIntro = "";
+      const hash = window.location.hash;
+      if (!hash || hash.length < 2) return;
+      if (shouldSkipIntro()) {
+        pendingHashAfterIntro = hash;
+        return;
+      }
+      pendingHashAfterIntro = hash;
+      try {
+        history.replaceState(null, "", window.location.pathname + window.location.search);
+      } catch (_) {}
+    }
+
+    function shouldSkipIntro() {
+      const q = window.location.search || "";
+      if (q.includes("nointro=1") || q.includes("plain=1")) return true;
+      if (q.includes("intro=1")) return false;
+      return document.documentElement.classList.contains("html-skip-intro");
+    }
+
+    function bootPageIntro() {
+      try {
+        sessionStorage.removeItem("portfolio-pending-hash");
+      } catch (_) {}
+      if (shouldSkipIntro() || !document.getElementById("page-intro")) {
+        stashHashForAfterIntro();
+        forcePageTop();
+        openSiteAfterIntro();
+        requestAnimationFrame(() => {
+          requestAnimationFrame(forcePageTop);
+        });
+        return;
+      }
+      stashHashForAfterIntro();
+      delete window[INTRO_GLOBAL_KEY];
+      introPlayback.closing = false;
+
+      let armed = false;
+
+      const detach = () => {
+        document.removeEventListener("visibilitychange", tryStart);
+        document.removeEventListener("prerenderingchange", tryStart);
+      };
+
+      const armIntro = () => {
+        if (armed) return;
+        armed = true;
+        detach();
+        runPageIntro();
+        const mobile = prefersCoarseMobile();
+        window.setTimeout(() => {
+          const introEl = document.getElementById("page-intro");
+          const runMs = introEl ? readIntroRunMs(introEl) : mobile ? INTRO_RUN_MS_MOBILE : INTRO_RUN_MS;
+          const stuckDelay = mobile ? 520 : 480;
+          window.setTimeout(() => {
+            if (document.body.classList.contains("intro-active") && document.getElementById("page-intro")) {
+              const stuck = document.getElementById("page-intro");
+              if (stuck) finishIntroOverlay(stuck);
+            }
+          }, runMs + stuckDelay);
+        }, 80);
+      };
+
+      const tryStart = () => {
+        if (armed || document.prerendering) return;
+        if (!isIntroPageReady()) return;
+        armIntro();
+      };
+
+      document.addEventListener("visibilitychange", tryStart);
+      document.addEventListener("prerenderingchange", tryStart);
+      armIntro();
+
+      window.addEventListener("pageshow", (event) => {
+        if (!event.persisted) return;
+        delete window[INTRO_GLOBAL_KEY];
+        introPlayback.closing = false;
+        stashHashForAfterIntro();
+        const intro = document.getElementById("page-intro");
+        if (intro) {
+          document.body.classList.add("intro-active");
+          document.body.classList.remove("is-ready", "hero-frame-in");
+          resetIntroForPlayback(intro);
+          armed = false;
+          armIntro();
+        } else if (!document.body.classList.contains("is-ready")) {
+          openSiteAfterIntro();
+        }
+      });
+    }
+
+    function bootSiteSafe() {
+      try {
+        applyLanguage(currentLang, {
+          skipMarquee: document.body.classList.contains("intro-active"),
+        });
+        bootPageIntro();
+      } catch (_) {
+        const intro = document.getElementById("page-intro");
+        if (intro) intro.remove();
+        releaseIntroScrollLock();
+        document.body.classList.remove("intro-active");
+        document.body.classList.add("is-ready", "hero-frame-in");
+        try {
+          revealAllSections();
+          buildMarquee(currentLang);
+        } catch (__) {}
+      }
+    }
+
+    bootSiteSafe();
+
+    window.addEventListener(
+      "load",
+      () => {
+        if (document.getElementById("page-intro") && !document.body.classList.contains("is-ready")) {
+          return;
+        }
+        ensureScrollable();
+        if (!window.location.hash && window.pageYOffset < 8 && document.body.classList.contains("is-ready")) {
+          forcePageTop();
+        }
+      },
+      { once: true }
+    );
+    window.addEventListener("pageshow", (event) => {
+      if (document.getElementById("page-intro") && !document.body.classList.contains("is-ready")) {
+        return;
+      }
+      ensureScrollable();
+      if (event.persisted && !window.location.hash && window.pageYOffset < 8) forcePageTop();
+    });
+
+    /* ページ内リンクは標準のスムーズスクロール */
+    document.addEventListener("click", (event) => {
+      const a = event.target && event.target.closest ? event.target.closest('a[href^="#"]') : null;
+      if (!a) return;
+      const href = a.getAttribute("href");
+      if (!href || href === "#" || href.length < 2) return;
+      const target = document.querySelector(href);
+      if (!target) return;
+      event.preventDefault();
+      ensureScrollable();
+      scrollToSection(target);
+      try {
+        history.pushState(null, "", href);
+      } catch (_) {}
+    });
+
+    window.setTimeout(() => {
+      if (document.body.classList.contains("is-ready")) return;
+      forceUnstickIntro();
+    }, prefersCoarseMobile() ? 6200 : 9000);
+
+    (function initLanguage() {
+      wireBrandIcon();
+      let lastLangTap = 0;
+      const setLang = (lang) => {
+        const now = Date.now();
+        if (now - lastLangTap < 200) return;
+        lastLangTap = now;
+        window.setPortfolioLang(lang);
+      };
+      const onLangControl = (event) => {
+        const btn = event.target && event.target.closest ? event.target.closest("#lang-en, #lang-ja, [data-lang]") : null;
+        if (!btn || !document.contains(btn)) return;
+        const lang = btn.getAttribute("data-lang") || (btn.id === "lang-ja" ? "ja" : btn.id === "lang-en" ? "en" : "");
+        if (lang !== "en" && lang !== "ja") return;
+        event.preventDefault();
+        setLang(lang);
+      };
+      document.addEventListener("click", onLangControl, true);
+      window.addEventListener("resize", () => {
+        syncSiteChromeHeight();
+        const wrap = document.getElementById("marquee-inner");
+        if (wrap) refreshMarqueeLoop(wrap);
+      }, { passive: true });
+      document.addEventListener("visibilitychange", () => {
+        const wrap = document.getElementById("marquee-inner");
+        if (document.visibilityState === "visible" && wrap) {
+          startMarqueeLoop(wrap, true);
+        }
+      });
+      const chrome = document.getElementById("site-chrome");
+      if (chrome && typeof ResizeObserver !== "undefined") {
+        const chromeRo = new ResizeObserver(() => syncSiteChromeHeight());
+        chromeRo.observe(chrome);
+      }
+      syncSiteChromeHeight();
+    })();
+
+    /* イントロが残っていたら解除するだけ（毎秒レイアウトしない＝カクつき防止） */
+    window.setInterval(() => {
+      if (document.body.classList.contains("is-ready")) {
+        if (document.body.classList.contains("intro-active") || document.getElementById("page-intro")) {
+          removePageIntro();
+          document.body.classList.remove("intro-active");
+        }
+        return;
+      }
+      if (document.getElementById("page-intro") && !shouldSkipIntro()) return;
+      ensureScrollable();
+      if (!document.body.classList.contains("is-ready")) openSiteAfterIntro();
+    }, 1200);
+
+    /* scroll-scenes は CSS で非表示。スクロール連動の丸背景は使わない */
+  </script>
+</body>
+</html>
